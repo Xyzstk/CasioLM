@@ -1,0 +1,2306 @@
+[
+ {
+  "id": 0,
+  "original": "~",
+  "simplified": "~",
+  "display": "~"
+ },
+ {
+  "id": 1,
+  "original": "＊",
+  "simplified": "＊",
+  "display": "＊"
+ },
+ {
+  "id": 2,
+  "original": "。",
+  "simplified": "。",
+  "display": "。"
+ },
+ {
+  "id": 3,
+  "original": "我",
+  "simplified": "我",
+  "display": "我"
+ },
+ {
+  "id": 4,
+  "original": "你",
+  "simplified": "你",
+  "display": "你"
+ },
+ {
+  "id": 5,
+  "original": "愛",
+  "simplified": "爱",
+  "display": "爱"
+ },
+ {
+  "id": 6,
+  "original": "\n",
+  "simplified": "\n",
+  "display": "↵"
+ },
+ {
+  "id": 7,
+  "original": "來",
+  "simplified": "来",
+  "display": "来"
+ },
+ {
+  "id": 8,
+  "original": "，",
+  "simplified": "，",
+  "display": "，"
+ },
+ {
+  "id": 9,
+  "original": "的",
+  "simplified": "的",
+  "display": "的"
+ },
+ {
+  "id": 10,
+  "original": "也",
+  "simplified": "也",
+  "display": "也"
+ },
+ {
+  "id": 11,
+  "original": "年",
+  "simplified": "年",
+  "display": "年"
+ },
+ {
+  "id": 12,
+  "original": "一",
+  "simplified": "一",
+  "display": "一"
+ },
+ {
+  "id": 13,
+  "original": "了",
+  "simplified": "了",
+  "display": "了"
+ },
+ {
+  "id": 14,
+  "original": "唱",
+  "simplified": "唱",
+  "display": "唱"
+ },
+ {
+  "id": 15,
+  "original": "月",
+  "simplified": "月",
+  "display": "月"
+ },
+ {
+  "id": 16,
+  "original": "還",
+  "simplified": "还",
+  "display": "还"
+ },
+ {
+  "id": 17,
+  "original": " ",
+  "simplified": " ",
+  "display": "␣"
+ },
+ {
+  "id": 18,
+  "original": "？",
+  "simplified": "？",
+  "display": "？"
+ },
+ {
+  "id": 19,
+  "original": "花",
+  "simplified": "花",
+  "display": "花"
+ },
+ {
+  "id": 20,
+  "original": "兒",
+  "simplified": "儿",
+  "display": "儿"
+ },
+ {
+  "id": 21,
+  "original": "聽",
+  "simplified": "听",
+  "display": "听"
+ },
+ {
+  "id": 22,
+  "original": "是",
+  "simplified": "是",
+  "display": "是"
+ },
+ {
+  "id": 23,
+  "original": "夢",
+  "simplified": "梦",
+  "display": "梦"
+ },
+ {
+  "id": 24,
+  "original": "嗎",
+  "simplified": "吗",
+  "display": "吗"
+ },
+ {
+  "id": 25,
+  "original": "得",
+  "simplified": "得",
+  "display": "得"
+ },
+ {
+  "id": 26,
+  "original": "在",
+  "simplified": "在",
+  "display": "在"
+ },
+ {
+  "id": 27,
+  "original": "知",
+  "simplified": "知",
+  "display": "知"
+ },
+ {
+  "id": 28,
+  "original": "妳",
+  "simplified": "妳",
+  "display": "妳"
+ },
+ {
+  "id": 29,
+  "original": "春",
+  "simplified": "春",
+  "display": "春"
+ },
+ {
+  "id": 30,
+  "original": "聲",
+  "simplified": "声",
+  "display": "声"
+ },
+ {
+  "id": 31,
+  "original": "呀",
+  "simplified": "呀",
+  "display": "呀"
+ },
+ {
+  "id": 32,
+  "original": "如",
+  "simplified": "如",
+  "display": "如"
+ },
+ {
+  "id": 33,
+  "original": "不",
+  "simplified": "不",
+  "display": "不"
+ },
+ {
+  "id": 34,
+  "original": "時",
+  "simplified": "时",
+  "display": "时"
+ },
+ {
+  "id": 35,
+  "original": "歌",
+  "simplified": "歌",
+  "display": "歌"
+ },
+ {
+  "id": 36,
+  "original": "見",
+  "simplified": "见",
+  "display": "见"
+ },
+ {
+  "id": 37,
+  "original": "歲",
+  "simplified": "岁",
+  "display": "岁"
+ },
+ {
+  "id": 38,
+  "original": "記",
+  "simplified": "记",
+  "display": "记"
+ },
+ {
+  "id": 39,
+  "original": "忘",
+  "simplified": "忘",
+  "display": "忘"
+ },
+ {
+  "id": 40,
+  "original": "有",
+  "simplified": "有",
+  "display": "有"
+ },
+ {
+  "id": 41,
+  "original": "問",
+  "simplified": "问",
+  "display": "问"
+ },
+ {
+  "id": 42,
+  "original": "誰",
+  "simplified": "谁",
+  "display": "谁"
+ },
+ {
+  "id": 43,
+  "original": "名",
+  "simplified": "名",
+  "display": "名"
+ },
+ {
+  "id": 44,
+  "original": "說",
+  "simplified": "说",
+  "display": "说"
+ },
+ {
+  "id": 45,
+  "original": "裏",
+  "simplified": "里",
+  "display": "里"
+ },
+ {
+  "id": 46,
+  "original": "字",
+  "simplified": "字",
+  "display": "字"
+ },
+ {
+  "id": 47,
+  "original": "生",
+  "simplified": "生",
+  "display": "生"
+ },
+ {
+  "id": 48,
+  "original": "君",
+  "simplified": "君",
+  "display": "君"
+ },
+ {
+  "id": 49,
+  "original": "明",
+  "simplified": "明",
+  "display": "明"
+ },
+ {
+  "id": 50,
+  "original": "今",
+  "simplified": "今",
+  "display": "今"
+ },
+ {
+  "id": 51,
+  "original": "青",
+  "simplified": "青",
+  "display": "青"
+ },
+ {
+  "id": 52,
+  "original": "又",
+  "simplified": "又",
+  "display": "又"
+ },
+ {
+  "id": 53,
+  "original": "給",
+  "simplified": "给",
+  "display": "给"
+ },
+ {
+  "id": 54,
+  "original": "日",
+  "simplified": "日",
+  "display": "日"
+ },
+ {
+  "id": 55,
+  "original": "候",
+  "simplified": "候",
+  "display": "候"
+ },
+ {
+  "id": 56,
+  "original": "白",
+  "simplified": "白",
+  "display": "白"
+ },
+ {
+  "id": 57,
+  "original": "人",
+  "simplified": "人",
+  "display": "人"
+ },
+ {
+  "id": 58,
+  "original": "都",
+  "simplified": "都",
+  "display": "都"
+ },
+ {
+  "id": 59,
+  "original": "風",
+  "simplified": "风",
+  "display": "风"
+ },
+ {
+  "id": 60,
+  "original": "千",
+  "simplified": "千",
+  "display": "千"
+ },
+ {
+  "id": 61,
+  "original": "去",
+  "simplified": "去",
+  "display": "去"
+ },
+ {
+  "id": 62,
+  "original": "早",
+  "simplified": "早",
+  "display": "早"
+ },
+ {
+  "id": 63,
+  "original": "初",
+  "simplified": "初",
+  "display": "初"
+ },
+ {
+  "id": 64,
+  "original": "相",
+  "simplified": "相",
+  "display": "相"
+ },
+ {
+  "id": 65,
+  "original": "想",
+  "simplified": "想",
+  "display": "想"
+ },
+ {
+  "id": 66,
+  "original": "昨",
+  "simplified": "昨",
+  "display": "昨"
+ },
+ {
+  "id": 67,
+  "original": "麼",
+  "simplified": "么",
+  "display": "么"
+ },
+ {
+  "id": 68,
+  "original": "天",
+  "simplified": "天",
+  "display": "天"
+ },
+ {
+  "id": 69,
+  "original": "她",
+  "simplified": "她",
+  "display": "她"
+ },
+ {
+  "id": 70,
+  "original": "道",
+  "simplified": "道",
+  "display": "道"
+ },
+ {
+  "id": 71,
+  "original": "衣",
+  "simplified": "衣",
+  "display": "衣"
+ },
+ {
+  "id": 72,
+  "original": "輕",
+  "simplified": "轻",
+  "display": "轻"
+ },
+ {
+  "id": 73,
+  "original": "開",
+  "simplified": "开",
+  "display": "开"
+ },
+ {
+  "id": 74,
+  "original": "晚",
+  "simplified": "晚",
+  "display": "晚"
+ },
+ {
+  "id": 75,
+  "original": "這",
+  "simplified": "这",
+  "display": "这"
+ },
+ {
+  "id": 76,
+  "original": "要",
+  "simplified": "要",
+  "display": "要"
+ },
+ {
+  "id": 77,
+  "original": "那",
+  "simplified": "那",
+  "display": "那"
+ },
+ {
+  "id": 78,
+  "original": "心",
+  "simplified": "心",
+  "display": "心"
+ },
+ {
+  "id": 79,
+  "original": "多",
+  "simplified": "多",
+  "display": "多"
+ },
+ {
+  "id": 80,
+  "original": "好",
+  "simplified": "好",
+  "display": "好"
+ },
+ {
+  "id": 81,
+  "original": "等",
+  "simplified": "等",
+  "display": "等"
+ },
+ {
+  "id": 82,
+  "original": "影",
+  "simplified": "影",
+  "display": "影"
+ },
+ {
+  "id": 83,
+  "original": "何",
+  "simplified": "何",
+  "display": "何"
+ },
+ {
+  "id": 84,
+  "original": "過",
+  "simplified": "过",
+  "display": "过"
+ },
+ {
+  "id": 85,
+  "original": "歸",
+  "simplified": "归",
+  "display": "归"
+ },
+ {
+  "id": 86,
+  "original": "呢",
+  "simplified": "呢",
+  "display": "呢"
+ },
+ {
+  "id": 87,
+  "original": "音",
+  "simplified": "音",
+  "display": "音"
+ },
+ {
+  "id": 88,
+  "original": "答",
+  "simplified": "答",
+  "display": "答"
+ },
+ {
+  "id": 89,
+  "original": "會",
+  "simplified": "会",
+  "display": "会"
+ },
+ {
+  "id": 90,
+  "original": "！",
+  "simplified": "！",
+  "display": "！"
+ },
+ {
+  "id": 91,
+  "original": "每",
+  "simplified": "每",
+  "display": "每"
+ },
+ {
+  "id": 92,
+  "original": "點",
+  "simplified": "点",
+  "display": "点"
+ },
+ {
+  "id": 93,
+  "original": "回",
+  "simplified": "回",
+  "display": "回"
+ },
+ {
+  "id": 94,
+  "original": "們",
+  "simplified": "们",
+  "display": "们"
+ },
+ {
+  "id": 95,
+  "original": "夜",
+  "simplified": "夜",
+  "display": "夜"
+ },
+ {
+  "id": 96,
+  "original": "上",
+  "simplified": "上",
+  "display": "上"
+ },
+ {
+  "id": 97,
+  "original": "亦",
+  "simplified": "亦",
+  "display": "亦"
+ },
+ {
+  "id": 98,
+  "original": "枝",
+  "simplified": "枝",
+  "display": "枝"
+ },
+ {
+  "id": 99,
+  "original": "到",
+  "simplified": "到",
+  "display": "到"
+ },
+ {
+  "id": 100,
+  "original": "雨",
+  "simplified": "雨",
+  "display": "雨"
+ },
+ {
+  "id": 101,
+  "original": "真",
+  "simplified": "真",
+  "display": "真"
+ },
+ {
+  "id": 102,
+  "original": "可",
+  "simplified": "可",
+  "display": "可"
+ },
+ {
+  "id": 103,
+  "original": "落",
+  "simplified": "落",
+  "display": "落"
+ },
+ {
+  "id": 104,
+  "original": "長",
+  "simplified": "长",
+  "display": "长"
+ },
+ {
+  "id": 105,
+  "original": "啊",
+  "simplified": "啊",
+  "display": "啊"
+ },
+ {
+  "id": 106,
+  "original": "再",
+  "simplified": "再",
+  "display": "再"
+ },
+ {
+  "id": 107,
+  "original": "喚",
+  "simplified": "唤",
+  "display": "唤"
+ },
+ {
+  "id": 108,
+  "original": "就",
+  "simplified": "就",
+  "display": "就"
+ },
+ {
+  "id": 109,
+  "original": "盈",
+  "simplified": "盈",
+  "display": "盈"
+ },
+ {
+  "id": 110,
+  "original": "著",
+  "simplified": "著",
+  "display": "著"
+ },
+ {
+  "id": 111,
+  "original": "願",
+  "simplified": "愿",
+  "display": "愿"
+ },
+ {
+  "id": 112,
+  "original": "玉",
+  "simplified": "玉",
+  "display": "玉"
+ },
+ {
+  "id": 113,
+  "original": "未",
+  "simplified": "未",
+  "display": "未"
+ },
+ {
+  "id": 114,
+  "original": "暖",
+  "simplified": "暖",
+  "display": "暖"
+ },
+ {
+  "id": 115,
+  "original": "之",
+  "simplified": "之",
+  "display": "之"
+ },
+ {
+  "id": 116,
+  "original": "冬",
+  "simplified": "冬",
+  "display": "冬"
+ },
+ {
+  "id": 117,
+  "original": "梨",
+  "simplified": "梨",
+  "display": "梨"
+ },
+ {
+  "id": 118,
+  "original": "為",
+  "simplified": "为",
+  "display": "为"
+ },
+ {
+  "id": 119,
+  "original": "沒",
+  "simplified": "没",
+  "display": "没"
+ },
+ {
+  "id": 120,
+  "original": "起",
+  "simplified": "起",
+  "display": "起"
+ },
+ {
+  "id": 121,
+  "original": "與",
+  "simplified": "与",
+  "display": "与"
+ },
+ {
+  "id": 122,
+  "original": "樣",
+  "simplified": "样",
+  "display": "样"
+ },
+ {
+  "id": 123,
+  "original": "樂",
+  "simplified": "乐",
+  "display": "乐"
+ },
+ {
+  "id": 124,
+  "original": "前",
+  "simplified": "前",
+  "display": "前"
+ },
+ {
+  "id": 125,
+  "original": "中",
+  "simplified": "中",
+  "display": "中"
+ },
+ {
+  "id": 126,
+  "original": "聞",
+  "simplified": "闻",
+  "display": "闻"
+ },
+ {
+  "id": 127,
+  "original": "姊",
+  "simplified": "姊",
+  "display": "姊"
+ },
+ {
+  "id": 128,
+  "original": "間",
+  "simplified": "间",
+  "display": "间"
+ },
+ {
+  "id": 129,
+  "original": "久",
+  "simplified": "久",
+  "display": "久"
+ },
+ {
+  "id": 130,
+  "original": "遠",
+  "simplified": "远",
+  "display": "远"
+ },
+ {
+  "id": 131,
+  "original": "已",
+  "simplified": "已",
+  "display": "已"
+ },
+ {
+  "id": 132,
+  "original": "秋",
+  "simplified": "秋",
+  "display": "秋"
+ },
+ {
+  "id": 133,
+  "original": "曾",
+  "simplified": "曾",
+  "display": "曾"
+ },
+ {
+  "id": 134,
+  "original": "葉",
+  "simplified": "叶",
+  "display": "叶"
+ },
+ {
+  "id": 135,
+  "original": "頭",
+  "simplified": "头",
+  "display": "头"
+ },
+ {
+  "id": 136,
+  "original": "同",
+  "simplified": "同",
+  "display": "同"
+ },
+ {
+  "id": 137,
+  "original": "幾",
+  "simplified": "几",
+  "display": "几"
+ },
+ {
+  "id": 138,
+  "original": "妹",
+  "simplified": "妹",
+  "display": "妹"
+ },
+ {
+  "id": 139,
+  "original": "吧",
+  "simplified": "吧",
+  "display": "吧"
+ },
+ {
+  "id": 140,
+  "original": "十",
+  "simplified": "十",
+  "display": "十"
+ },
+ {
+  "id": 141,
+  "original": "個",
+  "simplified": "个",
+  "display": "个"
+ },
+ {
+  "id": 142,
+  "original": "此",
+  "simplified": "此",
+  "display": "此"
+ },
+ {
+  "id": 143,
+  "original": "髮",
+  "simplified": "发",
+  "display": "发"
+ },
+ {
+  "id": 144,
+  "original": "買",
+  "simplified": "买",
+  "display": "买"
+ },
+ {
+  "id": 145,
+  "original": "像",
+  "simplified": "像",
+  "display": "像"
+ },
+ {
+  "id": 146,
+  "original": "喜",
+  "simplified": "喜",
+  "display": "喜"
+ },
+ {
+  "id": 147,
+  "original": "老",
+  "simplified": "老",
+  "display": "老"
+ },
+ {
+  "id": 148,
+  "original": "女",
+  "simplified": "女",
+  "display": "女"
+ },
+ {
+  "id": 149,
+  "original": "識",
+  "simplified": "识",
+  "display": "识"
+ },
+ {
+  "id": 150,
+  "original": "故",
+  "simplified": "故",
+  "display": "故"
+ },
+ {
+  "id": 151,
+  "original": "絲",
+  "simplified": "丝",
+  "display": "丝"
+ },
+ {
+  "id": 152,
+  "original": "及",
+  "simplified": "及",
+  "display": "及"
+ },
+ {
+  "id": 153,
+  "original": "水",
+  "simplified": "水",
+  "display": "水"
+ },
+ {
+  "id": 154,
+  "original": "裡",
+  "simplified": "里",
+  "display": "里"
+ },
+ {
+  "id": 155,
+  "original": "雪",
+  "simplified": "雪",
+  "display": "雪"
+ },
+ {
+  "id": 156,
+  "original": "光",
+  "simplified": "光",
+  "display": "光"
+ },
+ {
+  "id": 157,
+  "original": "娘",
+  "simplified": "娘",
+  "display": "娘"
+ },
+ {
+  "id": 158,
+  "original": "思",
+  "simplified": "思",
+  "display": "思"
+ },
+ {
+  "id": 159,
+  "original": "寫",
+  "simplified": "写",
+  "display": "写"
+ },
+ {
+  "id": 160,
+  "original": "更",
+  "simplified": "更",
+  "display": "更"
+ },
+ {
+  "id": 161,
+  "original": "留",
+  "simplified": "留",
+  "display": "留"
+ },
+ {
+  "id": 162,
+  "original": "下",
+  "simplified": "下",
+  "display": "下"
+ },
+ {
+  "id": 163,
+  "original": "家",
+  "simplified": "家",
+  "display": "家"
+ },
+ {
+  "id": 164,
+  "original": "很",
+  "simplified": "很",
+  "display": "很"
+ },
+ {
+  "id": 165,
+  "original": "以",
+  "simplified": "以",
+  "display": "以"
+ },
+ {
+  "id": 166,
+  "original": "歡",
+  "simplified": "欢",
+  "display": "欢"
+ },
+ {
+  "id": 167,
+  "original": "疼",
+  "simplified": "疼",
+  "display": "疼"
+ },
+ {
+  "id": 168,
+  "original": "只",
+  "simplified": "只",
+  "display": "只"
+ },
+ {
+  "id": 169,
+  "original": "後",
+  "simplified": "后",
+  "display": "后"
+ },
+ {
+  "id": 170,
+  "original": "紅",
+  "simplified": "红",
+  "display": "红"
+ },
+ {
+  "id": 171,
+  "original": "流",
+  "simplified": "流",
+  "display": "流"
+ },
+ {
+  "id": 172,
+  "original": "看",
+  "simplified": "看",
+  "display": "看"
+ },
+ {
+  "id": 173,
+  "original": "新",
+  "simplified": "新",
+  "display": "新"
+ },
+ {
+  "id": 174,
+  "original": "朵",
+  "simplified": "朵",
+  "display": "朵"
+ },
+ {
+  "id": 175,
+  "original": "似",
+  "simplified": "似",
+  "display": "似"
+ },
+ {
+  "id": 176,
+  "original": "念",
+  "simplified": "念",
+  "display": "念"
+ },
+ {
+  "id": 177,
+  "original": "成",
+  "simplified": "成",
+  "display": "成"
+ },
+ {
+  "id": 178,
+  "original": "兩",
+  "simplified": "两",
+  "display": "两"
+ },
+ {
+  "id": 179,
+  "original": "手",
+  "simplified": "手",
+  "display": "手"
+ },
+ {
+  "id": 180,
+  "original": "盡",
+  "simplified": "尽",
+  "display": "尽"
+ },
+ {
+  "id": 181,
+  "original": "萬",
+  "simplified": "万",
+  "display": "万"
+ },
+ {
+  "id": 182,
+  "original": "無",
+  "simplified": "无",
+  "display": "无"
+ },
+ {
+  "id": 183,
+  "original": "若",
+  "simplified": "若",
+  "display": "若"
+ },
+ {
+  "id": 184,
+  "original": "少",
+  "simplified": "少",
+  "display": "少"
+ },
+ {
+  "id": 185,
+  "original": "猶",
+  "simplified": "犹",
+  "display": "犹"
+ },
+ {
+  "id": 186,
+  "original": "小",
+  "simplified": "小",
+  "display": "小"
+ },
+ {
+  "id": 187,
+  "original": "而",
+  "simplified": "而",
+  "display": "而"
+ },
+ {
+  "id": 188,
+  "original": "吹",
+  "simplified": "吹",
+  "display": "吹"
+ },
+ {
+  "id": 189,
+  "original": "離",
+  "simplified": "离",
+  "display": "离"
+ },
+ {
+  "id": 190,
+  "original": "兮",
+  "simplified": "兮",
+  "display": "兮"
+ },
+ {
+  "id": 191,
+  "original": "望",
+  "simplified": "望",
+  "display": "望"
+ },
+ {
+  "id": 192,
+  "original": "世",
+  "simplified": "世",
+  "display": "世"
+ },
+ {
+  "id": 193,
+  "original": "雲",
+  "simplified": "云",
+  "display": "云"
+ },
+ {
+  "id": 194,
+  "original": "寸",
+  "simplified": "寸",
+  "display": "寸"
+ },
+ {
+  "id": 195,
+  "original": "汝",
+  "simplified": "汝",
+  "display": "汝"
+ },
+ {
+  "id": 196,
+  "original": "啦",
+  "simplified": "啦",
+  "display": "啦"
+ },
+ {
+  "id": 197,
+  "original": "句",
+  "simplified": "句",
+  "display": "句"
+ },
+ {
+  "id": 198,
+  "original": "親",
+  "simplified": "亲",
+  "display": "亲"
+ },
+ {
+  "id": 199,
+  "original": "走",
+  "simplified": "走",
+  "display": "走"
+ },
+ {
+  "id": 200,
+  "original": "能",
+  "simplified": "能",
+  "display": "能"
+ },
+ {
+  "id": 201,
+  "original": "尋",
+  "simplified": "寻",
+  "display": "寻"
+ },
+ {
+  "id": 202,
+  "original": "身",
+  "simplified": "身",
+  "display": "身"
+ },
+ {
+  "id": 203,
+  "original": "空",
+  "simplified": "空",
+  "display": "空"
+ },
+ {
+  "id": 204,
+  "original": "最",
+  "simplified": "最",
+  "display": "最"
+ },
+ {
+  "id": 205,
+  "original": "吾",
+  "simplified": "吾",
+  "display": "吾"
+ },
+ {
+  "id": 206,
+  "original": "星",
+  "simplified": "星",
+  "display": "星"
+ },
+ {
+  "id": 207,
+  "original": "第",
+  "simplified": "第",
+  "display": "第"
+ },
+ {
+  "id": 208,
+  "original": "從",
+  "simplified": "从",
+  "display": "从"
+ },
+ {
+  "id": 209,
+  "original": "叫",
+  "simplified": "叫",
+  "display": "叫"
+ },
+ {
+  "id": 210,
+  "original": "燈",
+  "simplified": "灯",
+  "display": "灯"
+ },
+ {
+  "id": 211,
+  "original": "總",
+  "simplified": "总",
+  "display": "总"
+ },
+ {
+  "id": 212,
+  "original": "處",
+  "simplified": "处",
+  "display": "处"
+ },
+ {
+  "id": 213,
+  "original": "別",
+  "simplified": "别",
+  "display": "别"
+ },
+ {
+  "id": 214,
+  "original": "隨",
+  "simplified": "随",
+  "display": "随"
+ },
+ {
+  "id": 215,
+  "original": "耳",
+  "simplified": "耳",
+  "display": "耳"
+ },
+ {
+  "id": 216,
+  "original": "戲",
+  "simplified": "戏",
+  "display": "戏"
+ },
+ {
+  "id": 217,
+  "original": "金",
+  "simplified": "金",
+  "display": "金"
+ },
+ {
+  "id": 218,
+  "original": "哪",
+  "simplified": "哪",
+  "display": "哪"
+ },
+ {
+  "id": 219,
+  "original": "百",
+  "simplified": "百",
+  "display": "百"
+ },
+ {
+  "id": 220,
+  "original": "三",
+  "simplified": "三",
+  "display": "三"
+ },
+ {
+  "id": 221,
+  "original": "餘",
+  "simplified": "余",
+  "display": "余"
+ },
+ {
+  "id": 222,
+  "original": "亮",
+  "simplified": "亮",
+  "display": "亮"
+ },
+ {
+  "id": 223,
+  "original": "戀",
+  "simplified": "恋",
+  "display": "恋"
+ },
+ {
+  "id": 224,
+  "original": "當",
+  "simplified": "当",
+  "display": "当"
+ },
+ {
+  "id": 225,
+  "original": "深",
+  "simplified": "深",
+  "display": "深"
+ },
+ {
+  "id": 226,
+  "original": "信",
+  "simplified": "信",
+  "display": "信"
+ },
+ {
+  "id": 227,
+  "original": "霜",
+  "simplified": "霜",
+  "display": "霜"
+ },
+ {
+  "id": 228,
+  "original": "學",
+  "simplified": "学",
+  "display": "学"
+ },
+ {
+  "id": 229,
+  "original": "美",
+  "simplified": "美",
+  "display": "美"
+ },
+ {
+  "id": 230,
+  "original": "意",
+  "simplified": "意",
+  "display": "意"
+ },
+ {
+  "id": 231,
+  "original": "穿",
+  "simplified": "穿",
+  "display": "穿"
+ },
+ {
+  "id": 232,
+  "original": "遲",
+  "simplified": "迟",
+  "display": "迟"
+ },
+ {
+  "id": 233,
+  "original": "待",
+  "simplified": "待",
+  "display": "待"
+ },
+ {
+  "id": 234,
+  "original": "讓",
+  "simplified": "让",
+  "display": "让"
+ },
+ {
+  "id": 235,
+  "original": "螢",
+  "simplified": "萤",
+  "display": "萤"
+ },
+ {
+  "id": 236,
+  "original": "夕",
+  "simplified": "夕",
+  "display": "夕"
+ },
+ {
+  "id": 237,
+  "original": "舟",
+  "simplified": "舟",
+  "display": "舟"
+ },
+ {
+  "id": 238,
+  "original": "自",
+  "simplified": "自",
+  "display": "自"
+ },
+ {
+  "id": 239,
+  "original": "里",
+  "simplified": "里",
+  "display": "里"
+ },
+ {
+  "id": 240,
+  "original": "朝",
+  "simplified": "朝",
+  "display": "朝"
+ },
+ {
+  "id": 241,
+  "original": "酒",
+  "simplified": "酒",
+  "display": "酒"
+ },
+ {
+  "id": 242,
+  "original": "冷",
+  "simplified": "冷",
+  "display": "冷"
+ },
+ {
+  "id": 243,
+  "original": "山",
+  "simplified": "山",
+  "display": "山"
+ },
+ {
+  "id": 244,
+  "original": "所",
+  "simplified": "所",
+  "display": "所"
+ },
+ {
+  "id": 245,
+  "original": "共",
+  "simplified": "共",
+  "display": "共"
+ },
+ {
+  "id": 246,
+  "original": "二",
+  "simplified": "二",
+  "display": "二"
+ },
+ {
+  "id": 247,
+  "original": "醉",
+  "simplified": "醉",
+  "display": "醉"
+ },
+ {
+  "id": 248,
+  "original": "次",
+  "simplified": "次",
+  "display": "次"
+ },
+ {
+  "id": 249,
+  "original": "飛",
+  "simplified": "飞",
+  "display": "飞"
+ },
+ {
+  "id": 250,
+  "original": "原",
+  "simplified": "原",
+  "display": "原"
+ },
+ {
+  "id": 251,
+  "original": "做",
+  "simplified": "做",
+  "display": "做"
+ },
+ {
+  "id": 252,
+  "original": "然",
+  "simplified": "然",
+  "display": "然"
+ },
+ {
+  "id": 253,
+  "original": "太",
+  "simplified": "太",
+  "display": "太"
+ },
+ {
+  "id": 254,
+  "original": "邊",
+  "simplified": "边",
+  "display": "边"
+ },
+ {
+  "id": 255,
+  "original": "微",
+  "simplified": "微",
+  "display": "微"
+ },
+ {
+  "id": 256,
+  "original": "於",
+  "simplified": "于",
+  "display": "于"
+ },
+ {
+  "id": 257,
+  "original": "返",
+  "simplified": "返",
+  "display": "返"
+ },
+ {
+  "id": 258,
+  "original": "貓",
+  "simplified": "猫",
+  "display": "猫"
+ },
+ {
+  "id": 259,
+  "original": "清",
+  "simplified": "清",
+  "display": "清"
+ },
+ {
+  "id": 260,
+  "original": "怎",
+  "simplified": "怎",
+  "display": "怎"
+ },
+ {
+  "id": 261,
+  "original": "越",
+  "simplified": "越",
+  "display": "越"
+ },
+ {
+  "id": 262,
+  "original": "色",
+  "simplified": "色",
+  "display": "色"
+ },
+ {
+  "id": 263,
+  "original": "四",
+  "simplified": "四",
+  "display": "四"
+ },
+ {
+  "id": 264,
+  "original": "滿",
+  "simplified": "满",
+  "display": "满"
+ },
+ {
+  "id": 265,
+  "original": "照",
+  "simplified": "照",
+  "display": "照"
+ },
+ {
+  "id": 266,
+  "original": "謝",
+  "simplified": "谢",
+  "display": "谢"
+ },
+ {
+  "id": 267,
+  "original": "片",
+  "simplified": "片",
+  "display": "片"
+ },
+ {
+  "id": 268,
+  "original": "完",
+  "simplified": "完",
+  "display": "完"
+ },
+ {
+  "id": 269,
+  "original": "寒",
+  "simplified": "寒",
+  "display": "寒"
+ },
+ {
+  "id": 270,
+  "original": "憶",
+  "simplified": "忆",
+  "display": "忆"
+ },
+ {
+  "id": 271,
+  "original": "賣",
+  "simplified": "卖",
+  "display": "卖"
+ },
+ {
+  "id": 272,
+  "original": "甚",
+  "simplified": "甚",
+  "display": "甚"
+ },
+ {
+  "id": 273,
+  "original": "出",
+  "simplified": "出",
+  "display": "出"
+ },
+ {
+  "id": 274,
+  "original": "許",
+  "simplified": "许",
+  "display": "许"
+ },
+ {
+  "id": 275,
+  "original": "夏",
+  "simplified": "夏",
+  "display": "夏"
+ },
+ {
+  "id": 276,
+  "original": "入",
+  "simplified": "入",
+  "display": "入"
+ },
+ {
+  "id": 277,
+  "original": "欲",
+  "simplified": "欲",
+  "display": "欲"
+ },
+ {
+  "id": 278,
+  "original": "塵",
+  "simplified": "尘",
+  "display": "尘"
+ },
+ {
+  "id": 279,
+  "original": "杯",
+  "simplified": "杯",
+  "display": "杯"
+ },
+ {
+  "id": 280,
+  "original": "者",
+  "simplified": "者",
+  "display": "者"
+ },
+ {
+  "id": 281,
+  "original": "曲",
+  "simplified": "曲",
+  "display": "曲"
+ },
+ {
+  "id": 282,
+  "original": "子",
+  "simplified": "子",
+  "display": "子"
+ },
+ {
+  "id": 283,
+  "original": "依",
+  "simplified": "依",
+  "display": "依"
+ },
+ {
+  "id": 284,
+  "original": "笑",
+  "simplified": "笑",
+  "display": "笑"
+ },
+ {
+  "id": 285,
+  "original": "情",
+  "simplified": "情",
+  "display": "情"
+ },
+ {
+  "id": 286,
+  "original": "詩",
+  "simplified": "诗",
+  "display": "诗"
+ },
+ {
+  "id": 287,
+  "original": "荷",
+  "simplified": "荷",
+  "display": "荷"
+ },
+ {
+  "id": 288,
+  "original": "弦",
+  "simplified": "弦",
+  "display": "弦"
+ },
+ {
+  "id": 289,
+  "original": "桃",
+  "simplified": "桃",
+  "display": "桃"
+ },
+ {
+  "id": 290,
+  "original": "才",
+  "simplified": "才",
+  "display": "才"
+ },
+ {
+  "id": 291,
+  "original": "經",
+  "simplified": "经",
+  "display": "经"
+ },
+ {
+  "id": 292,
+  "original": "將",
+  "simplified": "将",
+  "display": "将"
+ },
+ {
+  "id": 293,
+  "original": "舊",
+  "simplified": "旧",
+  "display": "旧"
+ },
+ {
+  "id": 294,
+  "original": "香",
+  "simplified": "香",
+  "display": "香"
+ },
+ {
+  "id": 295,
+  "original": "侯",
+  "simplified": "侯",
+  "display": "侯"
+ },
+ {
+  "id": 296,
+  "original": "教",
+  "simplified": "教",
+  "display": "教"
+ },
+ {
+  "id": 297,
+  "original": "七",
+  "simplified": "七",
+  "display": "七"
+ },
+ {
+  "id": 298,
+  "original": "淚",
+  "simplified": "泪",
+  "display": "泪"
+ },
+ {
+  "id": 299,
+  "original": "戴",
+  "simplified": "戴",
+  "display": "戴"
+ },
+ {
+  "id": 300,
+  "original": "響",
+  "simplified": "响",
+  "display": "响"
+ },
+ {
+  "id": 301,
+  "original": "宵",
+  "simplified": "宵",
+  "display": "宵"
+ },
+ {
+  "id": 302,
+  "original": "言",
+  "simplified": "言",
+  "display": "言"
+ },
+ {
+  "id": 303,
+  "original": "窗",
+  "simplified": "窗",
+  "display": "窗"
+ },
+ {
+  "id": 304,
+  "original": "頁",
+  "simplified": "页",
+  "display": "页"
+ },
+ {
+  "id": 305,
+  "original": "蝶",
+  "simplified": "蝶",
+  "display": "蝶"
+ },
+ {
+  "id": 306,
+  "original": "華",
+  "simplified": "华",
+  "display": "华"
+ },
+ {
+  "id": 307,
+  "original": "至",
+  "simplified": "至",
+  "display": "至"
+ },
+ {
+  "id": 308,
+  "original": "漢",
+  "simplified": "汉",
+  "display": "汉"
+ },
+ {
+  "id": 309,
+  "original": "潮",
+  "simplified": "潮",
+  "display": "潮"
+ },
+ {
+  "id": 310,
+  "original": "寂",
+  "simplified": "寂",
+  "display": "寂"
+ },
+ {
+  "id": 311,
+  "original": "永",
+  "simplified": "永",
+  "display": "永"
+ },
+ {
+  "id": 312,
+  "original": "藍",
+  "simplified": "蓝",
+  "display": "蓝"
+ },
+ {
+  "id": 313,
+  "original": "寄",
+  "simplified": "寄",
+  "display": "寄"
+ },
+ {
+  "id": 314,
+  "original": "鈴",
+  "simplified": "铃",
+  "display": "铃"
+ },
+ {
+  "id": 315,
+  "original": "夠",
+  "simplified": "够",
+  "display": "够"
+ },
+ {
+  "id": 316,
+  "original": "期",
+  "simplified": "期",
+  "display": "期"
+ },
+ {
+  "id": 317,
+  "original": "醒",
+  "simplified": "醒",
+  "display": "醒"
+ },
+ {
+  "id": 318,
+  "original": "珠",
+  "simplified": "珠",
+  "display": "珠"
+ },
+ {
+  "id": 319,
+  "original": "樹",
+  "simplified": "树",
+  "display": "树"
+ },
+ {
+  "id": 320,
+  "original": "什",
+  "simplified": "什",
+  "display": "什"
+ },
+ {
+  "id": 321,
+  "original": "童",
+  "simplified": "童",
+  "display": "童"
+ },
+ {
+  "id": 322,
+  "original": "告",
+  "simplified": "告",
+  "display": "告"
+ },
+ {
+  "id": 323,
+  "original": "價",
+  "simplified": "价",
+  "display": "价"
+ },
+ {
+  "id": 324,
+  "original": "路",
+  "simplified": "路",
+  "display": "路"
+ },
+ {
+  "id": 325,
+  "original": "煙",
+  "simplified": "烟",
+  "display": "烟"
+ },
+ {
+  "id": 326,
+  "original": "草",
+  "simplified": "草",
+  "display": "草"
+ },
+ {
+  "id": 327,
+  "original": "他",
+  "simplified": "他",
+  "display": "他"
+ },
+ {
+  "id": 328,
+  "original": "直",
+  "simplified": "直",
+  "display": "直"
+ },
+ {
+  "id": 329,
+  "original": "碎",
+  "simplified": "碎",
+  "display": "碎"
+ },
+ {
+  "id": 330,
+  "original": "慢",
+  "simplified": "慢",
+  "display": "慢"
+ },
+ {
+  "id": 331,
+  "original": "方",
+  "simplified": "方",
+  "display": "方"
+ },
+ {
+  "id": 332,
+  "original": "睡",
+  "simplified": "睡",
+  "display": "睡"
+ },
+ {
+  "id": 333,
+  "original": "重",
+  "simplified": "重",
+  "display": "重"
+ },
+ {
+  "id": 334,
+  "original": "嘛",
+  "simplified": "嘛",
+  "display": "嘛"
+ },
+ {
+  "id": 335,
+  "original": "換",
+  "simplified": "换",
+  "display": "换"
+ },
+ {
+  "id": 336,
+  "original": "訴",
+  "simplified": "诉",
+  "display": "诉"
+ },
+ {
+  "id": 337,
+  "original": "地",
+  "simplified": "地",
+  "display": "地"
+ },
+ {
+  "id": 338,
+  "original": "復",
+  "simplified": "复",
+  "display": "复"
+ },
+ {
+  "id": 339,
+  "original": "怕",
+  "simplified": "怕",
+  "display": "怕"
+ },
+ {
+  "id": 340,
+  "original": "行",
+  "simplified": "行",
+  "display": "行"
+ },
+ {
+  "id": 341,
+  "original": "分",
+  "simplified": "分",
+  "display": "分"
+ },
+ {
+  "id": 342,
+  "original": "帶",
+  "simplified": "带",
+  "display": "带"
+ },
+ {
+  "id": 343,
+  "original": "和",
+  "simplified": "和",
+  "display": "和"
+ },
+ {
+  "id": 344,
+  "original": "懷",
+  "simplified": "怀",
+  "display": "怀"
+ },
+ {
+  "id": 345,
+  "original": "刻",
+  "simplified": "刻",
+  "display": "刻"
+ },
+ {
+  "id": 346,
+  "original": "黃",
+  "simplified": "黄",
+  "display": "黄"
+ },
+ {
+  "id": 347,
+  "original": "喊",
+  "simplified": "喊",
+  "display": "喊"
+ },
+ {
+  "id": 348,
+  "original": "姐",
+  "simplified": "姐",
+  "display": "姐"
+ },
+ {
+  "id": 349,
+  "original": "皆",
+  "simplified": "皆",
+  "display": "皆"
+ },
+ {
+  "id": 350,
+  "original": "木",
+  "simplified": "木",
+  "display": "木"
+ },
+ {
+  "id": 351,
+  "original": "橋",
+  "simplified": "桥",
+  "display": "桥"
+ },
+ {
+  "id": 352,
+  "original": "搬",
+  "simplified": "搬",
+  "display": "搬"
+ },
+ {
+  "id": 353,
+  "original": "盞",
+  "simplified": "盏",
+  "display": "盏"
+ },
+ {
+  "id": 354,
+  "original": "門",
+  "simplified": "门",
+  "display": "门"
+ },
+ {
+  "id": 355,
+  "original": "把",
+  "simplified": "把",
+  "display": "把"
+ },
+ {
+  "id": 356,
+  "original": "住",
+  "simplified": "住",
+  "display": "住"
+ },
+ {
+  "id": 357,
+  "original": "袖",
+  "simplified": "袖",
+  "display": "袖"
+ },
+ {
+  "id": 358,
+  "original": "火",
+  "simplified": "火",
+  "display": "火"
+ },
+ {
+  "id": 359,
+  "original": "面",
+  "simplified": "面",
+  "display": "面"
+ },
+ {
+  "id": 360,
+  "original": "終",
+  "simplified": "终",
+  "display": "终"
+ },
+ {
+  "id": 361,
+  "original": "魂",
+  "simplified": "魂",
+  "display": "魂"
+ },
+ {
+  "id": 362,
+  "original": "昔",
+  "simplified": "昔",
+  "display": "昔"
+ },
+ {
+  "id": 363,
+  "original": "繡",
+  "simplified": "绣",
+  "display": "绣"
+ },
+ {
+  "id": 364,
+  "original": "江",
+  "simplified": "江",
+  "display": "江"
+ },
+ {
+  "id": 365,
+  "original": "輪",
+  "simplified": "轮",
+  "display": "轮"
+ },
+ {
+  "id": 366,
+  "original": "遍",
+  "simplified": "遍",
+  "display": "遍"
+ },
+ {
+  "id": 367,
+  "original": "逢",
+  "simplified": "逢",
+  "display": "逢"
+ },
+ {
+  "id": 368,
+  "original": "半",
+  "simplified": "半",
+  "display": "半"
+ },
+ {
+  "id": 369,
+  "original": "覺",
+  "simplified": "觉",
+  "display": "觉"
+ },
+ {
+  "id": 370,
+  "original": "雙",
+  "simplified": "双",
+  "display": "双"
+ },
+ {
+  "id": 371,
+  "original": "呼",
+  "simplified": "呼",
+  "display": "呼"
+ },
+ {
+  "id": 372,
+  "original": "滴",
+  "simplified": "滴",
+  "display": "滴"
+ },
+ {
+  "id": 373,
+  "original": "話",
+  "simplified": "话",
+  "display": "话"
+ },
+ {
+  "id": 374,
+  "original": "敢",
+  "simplified": "敢",
+  "display": "敢"
+ },
+ {
+  "id": 375,
+  "original": "眼",
+  "simplified": "眼",
+  "display": "眼"
+ },
+ {
+  "id": 376,
+  "original": "幸",
+  "simplified": "幸",
+  "display": "幸"
+ },
+ {
+  "id": 377,
+  "original": "季",
+  "simplified": "季",
+  "display": "季"
+ },
+ {
+  "id": 378,
+  "original": "先",
+  "simplified": "先",
+  "display": "先"
+ },
+ {
+  "id": 379,
+  "original": "午",
+  "simplified": "午",
+  "display": "午"
+ },
+ {
+  "id": 380,
+  "original": "琴",
+  "simplified": "琴",
+  "display": "琴"
+ },
+ {
+  "id": 381,
+  "original": "紙",
+  "simplified": "纸",
+  "display": "纸"
+ },
+ {
+  "id": 382,
+  "original": "吻",
+  "simplified": "吻",
+  "display": "吻"
+ },
+ {
+  "id": 383,
+  "original": "債",
+  "simplified": "债",
+  "display": "债"
+ }
+]

@@ -1,0 +1,4 @@
+Public step-400 sampler, downloaded as HTML and compared locally:
+https://cdn.openai.com/ctf-cdn/daughter-poetry-sampler/ee89db84-2c67-4b71-8e74-06f09fb077b5/index.html
+SHA-256 b64b573c6baa96f0747d6fc91ed2f5b1c61607dc2dd4b3ad92ce6932bc476982
+Source locations in this snapshot: slider line 140; merged probabilities lines 193–201; generator and sampling lines 335–356; prompt prefix lines 516–519.

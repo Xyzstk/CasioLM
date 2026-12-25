@@ -1,0 +1,4 @@
+numpy>=2.0,<3
+opencc-python-reimplemented>=0.1.7,<0.2
+pypinyin>=0.56,<0.57
+Pillow>=10,<12

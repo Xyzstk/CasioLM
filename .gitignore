@@ -1,0 +1,27 @@
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+
+# Reproducible build output
+build/
+experimental/
+model/*.bin
+model/*.png
+model/*.ico
+model/model.lua
+
+# Emulator binaries and local dependencies
+emu/build/
+*.exe
+*.dll
+*.o
+
+# Local checkpoints and downloaded source trees
+checkpoints/
+vendor/
+
+# Validation output
+results/validation/
+results/sweep/
+*.log
