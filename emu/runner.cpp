@@ -218,6 +218,25 @@ int main(int argc,char **argv) {
         std::ostringstream label;
         label<<std::setfill('0')<<std::setw(3)<<step;
         auto base=(out/label.str()).string();
+        if(mmu.ReadData(0xf037,false)!=0) PANIC("LCD bank not restored on step %u\n",step);
+        std::array<uint8_t,63*24> pixels;
+        for(unsigned bank : {0u,4u}) {
+            mmu.WriteData(0xf037,bank,false);
+            for(unsigned row=0;row<64;row++) {
+                for(unsigned col=0;col<24;col++) {
+                    auto byte=mmu.ReadData(0xf800+32*row+col,false);
+                    if(!row) {
+                        if(byte) PANIC("LCD status changed on step %u bank %u\n",step,bank);
+                        continue;
+                    }
+                    unsigned index=(row-1)*24+col;
+                    if(bank && pixels[index]!=byte)
+                        PANIC("LCD planes differ on step %u row %u col %u\n",step,row,col);
+                    pixels[index]=byte;
+                }
+            }
+        }
+        mmu.WriteData(0xf037,0,false);
         if(profile_pc) {
             std::ofstream samples(base+".pc.csv");
             samples<<"pc,ticks\n";
@@ -230,9 +249,7 @@ int main(int argc,char **argv) {
         if(!std::getenv("NO_DISPLAY")) {
             std::ofstream bitmap(base+".pbm",std::ios::binary);
             bitmap<<"P4\n192 63\n";
-            for(unsigned row=1;row<64;row++)
-                for(unsigned col=0;col<24;col++)
-                    bitmap.put(mmu.ReadData(0xf800+32*row+col,false));
+            bitmap.write(reinterpret_cast<const char*>(pixels.data()),pixels.size());
             emu.Frame();
             auto *display=emu.GetRenderer();
             int width,height;

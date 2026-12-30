@@ -168,7 +168,7 @@ def validate(name,folder,actions,vocabulary,model):
             frame=(folder/f"{step:03d}.pbm").read_bytes()
             assert frame.startswith(b"P4\n192 63\n") and len(frame.split(b"\n",2)[-1])==1512
             pixels=frame.split(b"\n",2)[-1]
-            assert pixels==read(ram,symbols,"screen_words",1512,"u1").tobytes(),f"LCD RAM {step}"
+            assert pixels[:24]==pixels[8*24:9*24]==b"\xff"*24 and pixels[9*24:10*24]==bytes(24),f"LCD header {step}"
             if entered and int(entered)<384 and not help_mode and not adjusting:
                 preview=b"".join(pixels[(46+row)*24+21:(46+row)*24+23] for row in range(16))
                 offset=32*int(entered)

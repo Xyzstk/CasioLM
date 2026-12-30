@@ -27,21 +27,21 @@ These are linked **hardware profile** measurements from the supplied presets, no
 
 | Preset | Parameters | Weights | Flash B | SRAM B | Window | Intended use |
 |---|---:|---|---:|---:|---:|---|
-| **stories260k** | 260,032 | Q8 | 312,259 | 24,224 | 65 | Best first story demo; 512 subwords |
-| **quasar-3.5-100k** | 102,984 | Q8 | 138,960 | 24,309 | 136 | Small short-chat experiment |
-| **quasar-3.2-256k** | 254,400 | Q8 | 315,977 | 24,331 | 42 | Short replies; 2,048 BPE tokens |
-| microt-100k | 97,872 | Q8 | 136,416 | 24,378 | 81 | Straightforward byte-wise story completion |
-| microt-500k | 498,528 | Mixed | 322,614 | 24,173 | 28 | Larger GELU decoder; shorter history |
-| quasar-3.2-11k | 11,088 | Q8 | 37,828 | 17,749 | 256 | Fast keypad / chat-template tests |
-| quasar-3.2-461k | 460,608 | Q4 | 303,306 | 23,629 | 20 | Stress test; substantial numerical drift |
-| quasarbase-11k | 10,896 | Q8 | 35,110 | 17,661 | 256 | Minimal byte decoder, useful for porting |
-| quasarbase-256k | 252,864 | Q8 | 302,906 | 23,892 | 33 | Byte-level base model, not instruction-tuned |
+| **stories260k** | 260,032 | Q8 | 312,189 | 24,187 | 70 | Best first story demo; 512 subwords |
+| **quasar-3.5-100k** | 102,984 | Q8 | 138,890 | 24,247 | 146 | Small short-chat experiment |
+| **quasar-3.2-256k** | 254,400 | Q8 | 315,907 | 24,367 | 46 | Short replies; 2,048 BPE tokens |
+| microt-100k | 97,872 | Q8 | 136,346 | 24,336 | 87 | Straightforward byte-wise story completion |
+| microt-500k | 498,528 | Mixed | 322,544 | 24,017 | 30 | Larger GELU decoder; shorter history |
+| quasar-3.2-11k | 11,088 | Q8 | 37,758 | 16,237 | 256 | Fast keypad / chat-template tests |
+| quasar-3.2-461k | 460,608 | Q4 | 303,236 | 23,665 | 22 | Stress test; substantial numerical drift |
+| quasarbase-11k | 10,896 | Q8 | 35,040 | 16,149 | 256 | Minimal byte decoder, useful for porting |
+| quasarbase-256k | 252,864 | Q8 | 302,836 | 24,129 | 36 | Byte-level base model, not instruction-tuned |
 
 All nine were built and run in CasioEmuX. For **quasar-3.2-256k**, a keypad-entered `How are you?` with greedy decoding returned `I'm doing well, thanks for asking! How about you?`. These are small generative experiments, not reliable question-answering systems. See [test results](docs/verification.md) for the full measurements and limitations.
 
 ## Longer context and faster inference
 
-Default builds retain 8-bit keys and values. On Stories260K, use `--value-bits 4` for an 83-token compromise. Using `--cache-bits 4` fits 128 tokens but seriously degrades predictions on this model. Neither option changes the precision of the weights.
+Both renderers draw directly into LCD memory, freeing 1,512 SRAM bytes at a fixed window. The planner automatically spends the extra space on history. Default builds retain 8-bit keys and values. Stories260K fits 70 tokens by default, 90 with `--value-bits 4`, or 138 with `--cache-bits 4`. The last setting seriously degrades predictions. Neither option changes the precision of the weights.
 
 The default decoder uses binary division. `--bcd` enables an experimental ML620Q909 coprocessor path for RMSNorm and attention division only. It is not needed for the speed and SRAM improvements. See [measurements and reproduction](docs/optimization.md) for the tradeoffs.
 
@@ -94,4 +94,4 @@ python build.py --experimental-clock
 python tools/verify.py --experimental-clock --scenarios demo range
 ```
 
-No `--model` selects Daughter, which keeps the original ID-based Chinese input and sampler. The previous two ROMs and the hardware HEX were reproduced byte for byte. The checkpoint has no stated model license, so the English demos and source archive exclude Daughter weights. See [NOTICE.md](NOTICE.md).
+No `--model` selects Daughter, which keeps the original ID-based Chinese input, 128-token history and sampler. Direct LCD rendering leaves 2,390 bytes of SRAM unallocated. The checkpoint has no stated model license, so the English demos and source archive exclude Daughter weights. See [NOTICE.md](NOTICE.md).

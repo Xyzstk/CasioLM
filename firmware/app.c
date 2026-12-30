@@ -23,7 +23,6 @@
 #define NONE 0xff
 
 volatile u16 chosen;
-u16 screen_words[63][12];
 u16 entry;
 u8 digits;
 u8 sampling;
@@ -36,7 +35,8 @@ u8 help;
 u8 running;
 u8 remaining;
 u8 info;
-#define LINE(row) ((u8 *)screen_words[row])
+#define LCD_ROW(row) ((volatile u8 *)(0xf800u+((u16)(row)<<5)))
+#define LINE(row) LCD_ROW((row)+1)
 
 #define TIMER_LIMIT (*(volatile u16 *)0xf020)
 #define TIMER_COUNT (*(volatile u16 *)0xf022)
@@ -59,17 +59,22 @@ static void lcd_wait(u16 ticks)
     TIMER_LIMIT=0;
 }
 
+static void clear_plane(u8 first_row)
+{
+    u8 row,col;
+    volatile u16 *dest;
+    for(row=first_row;row<64;row++) {
+        dest=(volatile u16 *)LCD_ROW(row);
+        for(col=0;col<12;col++) *dest++=0;
+    }
+}
+
 static void clear_lcd_banks(void)
 {
-    u8 bank,row,col;
-    volatile u16 *dest;
-    for(bank=0;bank<=4;bank+=4) {
-        LCD_BANK=bank;
-        for(row=0;row<64;row++) {
-            dest=(volatile u16 *)(0xf800u+((u16)row<<5));
-            for(col=0;col<12;col++) *dest++=0;
-        }
-    }
+    LCD_BANK=0;
+    clear_plane(0);
+    LCD_BANK=4;
+    clear_plane(0);
     LCD_BANK=0;
 }
 
@@ -154,27 +159,15 @@ void poll_stop(void)
     KO=0;
 }
 
-static void clear_screen(void)
-{
-    u16 *dest;
-    u16 amount;
-    dest=screen_words[0];
-    amount=756;
-    while(amount--) *dest++=0;
-}
+static void draw_plane(void);
 
-static void flush(u8 start,u8 end)
+static void render(void)
 {
-    u8 bank,row,col;
-    const u16 *source;
-    volatile u16 *dest;
+    u8 bank;
     for(bank=0;bank<=4;bank+=4) {
         LCD_BANK=bank;
-        for(row=start;row<end;row++) {
-            dest=(volatile u16 *)(0xf820u+((u16)row<<5));
-            source=screen_words[row];
-            for(col=0;col<12;col++) *dest++=*source++;
-        }
+        clear_plane(1);
+        draw_plane();
     }
     LCD_BANK=0;
 }
@@ -206,6 +199,15 @@ static void number(u8 col,u8 row,u16 value)
     small(col,row,(u8)(48+value/100));
     small(col+1,row,(u8)(48+value/10%10));
     small(col+2,row,(u8)(48+value%10));
+}
+
+static void progress_number(u8 col,u8 row,u16 value)
+{
+    LCD_BANK=0;
+    number(col,row,value);
+    LCD_BANK=4;
+    number(col,row,value);
+    LCD_BANK=0;
 }
 
 #ifndef TINY_DECODER
@@ -307,9 +309,8 @@ static void show_text(void)
     for(col=0;col<24;col++) LINE(43)[col]=0x88;
 }
 
-static void render(void)
+static void draw_plane(void)
 {
-    clear_screen();
     heading();
     if(adjusting) {
         label(0,12,"TEMPERATURE");
@@ -329,13 +330,11 @@ static void render(void)
         label(0,48,"UP/DOWN PAGE   < > ID");
         label(0,56,"/ CLOSE     HOLD AC STOP");
     } else show_text();
-    flush(0,63);
 }
 
 void progress(void)
 {
-    number(10,46,processed+1);
-    flush(46,53);
+    progress_number(10,46,processed+1);
 }
 
 static void generate(u8 amount)

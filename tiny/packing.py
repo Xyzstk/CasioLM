@@ -99,7 +99,7 @@ def estimate_ram(shape,length,input_limit,cache_bits,flash_values=False,value_bi
     expansion=shape.hidden if shape.activation=="gelu" else 2*shape.hidden
     workspace=max(shape.vocab,shape.width+max(shape.kv,length),expansion)
     vectors=(shape.width+workspace)*2+max(shape.width,shape.hidden)
-    persistent=1512+STACK+(input_limit+34)*2+input_limit+1+256
+    persistent=STACK+(input_limit+34)*2+input_limit+1+256
     overhead=128
     return persistent+vectors+length*cache_row_bytes(shape,cache_bits,flash_values,value_bits)+overhead
 

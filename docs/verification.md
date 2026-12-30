@@ -2,7 +2,15 @@
 
 These measurements are local checks on the ML620Q909 firmware, not performance claims from the model cards.
 
-## What was tested
+## Direct LCD rendering
+
+Rebuild the runner before testing. After boot and each completed key action it checks that bank zero is selected, that the status row stays clear, and that both LCD planes agree pixel for pixel. PBM files come directly from controller memory. The Python tests check the inverted header and selected content instead of reading an SRAM framebuffer.
+
+All nine English hardware profiles passed integer-oracle checks in CasioEmuX. The typed-prompt PBMs matched the buffered firmware, using the old 20-token context on Quasar 3.2-461K for comparison: its new 22-token window changed the generated ending as expected. Both the mixed and four-bit Stories260K cache profiles, the BCD variant and a sampled Stories260K run also matched their previous frames. Daughter's demo and range tests matched all 50 reference frames. Physical LCD refresh and any transient flicker have not been tested.
+
+The linker reported 22,712 bytes of SRAM for Stories260K at the old 65-token window, down from 24,224. The automatic 70-token build uses 24,187 bytes. Daughter's fixed window leaves 2,390 bytes free, previously 878.
+
+## Earlier buffered-renderer tests
 
 - All nine named English models were compiled in both hardware and emulator profiles with LEXIDE Ver.20241126. Hardware images have the 16 code-option bytes at 0xFFF0 and no records in 0xFE00–0xFFEF. Emulator images omit the programming-mode and hardware LCD-clock writes.
 - In CasioEmuX, a typed greedy prompt, a sampled preset and an emulator-profile first token were checked for each model. At the end of each verified key action the checker compared the prompt IDs, output transcript, random state, position, winning ID, residual vector, full score or sampling-mass vector and framebuffer against the independent host calculations. Each batch of eight is checked at its endpoint, not with eight separately captured logit arrays.

@@ -189,8 +189,11 @@ def run(profile,runner,folder,output,prompt=None,greedy=True,batches=1,extra=Non
         actual=bytes(read("transcript",256,"u1"))
         offset=value("output_start","u1")
         assert (actual[offset:]+actual[:offset])[:value("output_size")]==expected[-256:]
-        framebuffer=(output/f"{step:03d}.pbm").read_bytes().split(b"\n",2)[-1]
-        assert framebuffer==read("screen_words",1512,"u1").tobytes()
+        frame=(output/f"{step:03d}.pbm").read_bytes()
+        assert frame.startswith(b"P4\n192 63\n")
+        pixels=frame.split(b"\n",2)[-1]
+        assert len(pixels)==1512 and pixels[:24]==pixels[8*24:9*24]==b"\xff"*24
+        assert pixels[9*24:10*24]==bytes(24) and any(pixels[49*24:])
         checkpoints+=1
         if stopped:
             break

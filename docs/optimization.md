@@ -1,5 +1,7 @@
 # Context length and coprocessor experiment
 
+**Historical measurements:** the timings, linked sizes and maximum windows below predate direct LCD rendering. The current firmware frees 1,512 SRAM bytes at fixed context. See the [README](../README.md) for current linked sizes and the [verification record](verification.md) for display regression tests.
+
 **Use the binary decoder by default.** The BCD unit does useful work in division, but replacing the general-purpose library divider with a bounded binary divider gets almost all the benefit. Decimal multiplication is a poor match for the weight matrices.
 
 These measurements use LEXIDE Ver.20241126 and the pinned CasioEmuX revision in [SOURCES.md](../SOURCES.md). They are emulator chipset ticks, not host seconds or observed silicon throughput. No calculator was programmed in this experiment. The original Daughter ROMs and sparse hardware HEX were rebuilt and were byte-identical to the previous release.

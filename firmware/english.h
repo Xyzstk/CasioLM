@@ -156,9 +156,8 @@ static void footer(void)
     }
 }
 
-static void render(void)
+static void draw_plane(void)
 {
-    clear_screen();
     heading();
     if(adjusting) {
         label(0,12,"TEMPERATURE");
@@ -181,13 +180,11 @@ static void render(void)
         screen_text();
         footer();
     }
-    flush(0,63);
 }
 
 void progress(void)
 {
-    number(7,49,processed);
-    flush(49,56);
+    progress_number(7,49,processed);
 }
 
 static void generate(u8 amount)
