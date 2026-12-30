@@ -1,83 +1,91 @@
-# Daughter on the ML620Q909
+# Pocket LM · Casio ML620Q909
 
-Bare-metal, integer-only inference for OpenAI's small Daughter EIM1 poetry model on Casio ClassWiz hardware.
+Run a small autoregressive model entirely on a ClassWiz calculator with **384 KiB flash, 24 KiB SRAM**. The compiler takes **one checkpoint per firmware image**. The CPU handles text input, tokenization, attention, the rolling cache, sampling, and display. No host inference, external RAM or service is involved.
 
-This repository contains the firmware source, fixed-point kernels, model exporter, LCD/keyboard code, and emulator test tools. It deliberately does **not** include generated ROMs, packed model weights, desktop binaries, or vendored third-party source trees.
+The original Chinese Daughter firmware is still the default. The new English compiler supports nine pinned checkpoints plus compatible local models. A parameter count is **not** a compatibility test. Architecture, vocabulary, cache, tokenizer, quantization and flash banking all matter.
 
-## Requirements
+## Try a story
 
-- Python 3.12+
-- `pip install -r requirements.txt`
-- LAPIS/LEXIDE BuildTools Ver.20241126
-- ML620Q909.DCL from CasioDocs
-- A separate checkout of `Sauers/daughter-eim1`
-- A separate CasioEmuX checkout for emulator testing
-- MinGW-w64 GCC/G++, `windres`, and Node.js for the desktop test frontend
+Run these commands in the source directory with Python 3.12, NumPy 2.1 and Pillow. The inspect command does not require LAPIS or an emulator.
 
-## Build the model and firmware
+```powershell
+python -m pip install -r requirements.txt
+python build.py --list-models
+python build.py --model stories260k --fetch --inspect
+python build.py --model stories260k
+```
 
-First generate the optional desktop skin:
+The first command with `--fetch` downloads only the catalogued model and token data into ignored `checkpoints/`, with SHA-256 verification. Subsequent commands use those local files. To skip downloads, pass `--checkpoint PATH` with an existing folder instead. See [sources](SOURCES.md) and [the manifest](tiny/catalog.json). No bundled checkpoint is needed.
+
+Firmware builds need Windows, LAPIS LEXIDE BuildTools Ver.20241126 and the **ML620909.DCL** device file. The default LEXIDE path is `C:\LAPIS\LEXIDE`. Use `--dcl PATH_TO_CasioDocs_DCL` to select your copy and `--lexide PATH` to override the toolchain location. Keep the checkout on an ASCII path. Use Python without `-O`. Pillow and the Windows fonts used by `emu/skin.py` are optional with `--no-skin` (firmware only).
+
+Open `build/targets/stories260k/emulator/model` in CasioEmuX or use the launcher below. Press **. → − → + → +** to load *Once upon a time*, select greedy decoding and continue for 16 tokens. The verified continuation starts **“, there was a little girl named Lily.”** The default sampling setting produces different text.
+
+## Which model to try
+
+These are linked **hardware profile** measurements from the supplied presets, not just estimates. Flash is occupied bytes before sparse alignment. SRAM includes the reserved 1,536-byte stack. Window = number of recent tokens attended, not characters, and not the maximum training length.
+
+| Preset | Parameters | Weights | Flash B | SRAM B | Window | Intended use |
+|---|---:|---|---:|---:|---:|---|
+| **stories260k** | 260,032 | Q8 | 294,357 | 23,834 | 53 | Best first story demo; 512 subwords |
+| **quasar-3.5-100k** | 102,984 | Q8 | 128,646 | 23,778 | 104 | Small short-chat experiment |
+| **quasar-3.2-256k** | 254,400 | Q8 | 315,263 | 23,722 | 37 | Short replies; 2,048 BPE tokens |
+| microt-100k | 97,872 | Q8 | 122,844 | 23,754 | 62 | Straightforward byte-wise story completion |
+| microt-500k | 498,528 | Mixed | 296,752 | 23,766 | 22 | Larger GELU decoder; shorter history |
+| quasar-3.2-11k | 11,088 | Q8 | 31,396 | 22,666 | 256 | Fast keypad / chat-template tests |
+| quasar-3.2-461k | 460,608 | Q4 | 302,592 | 23,654 | 18 | Stress test; substantial numerical drift |
+| quasarbase-11k | 10,896 | Q8 | 29,698 | 22,586 | 256 | Minimal byte decoder, useful for porting |
+| quasarbase-256k | 252,864 | Q8 | 284,976 | 23,406 | 27 | Byte-level base model, not instruction-tuned |
+
+All nine were built and run in CasioEmuX. For **quasar-3.2-256k**, a keypad-entered `How are you?` with greedy decoding returned `I'm doing well, thanks for asking! How about you?`. These are small generative experiments, not reliable question-answering systems. See [test results](docs/verification.md) for the full measurements and limitations.
+
+## English controls
+
+| Calculator | Desktop keypad | Action |
+|---|---|---|
+| 2–9, then a slot | Same digits | Select a letter: 2 1 = a, 2 2 = b, 2 3 = c; 7 and 9 have four slots |
+| SHIFT or ← / → | Left Shift or arrows | Toggle uppercase for the next character |
+| 0 / 1 | Same | Insert a space / open punctuation |
+| Digit 1–9 then 0 | Same | Type that digit |
+| ×10ˣ, then 0 | F3, then 0 | Type a zero. Repeat ×10ˣ before selecting a slot for more symbols |
+| DEL / AC | Backspace / Space or Esc | Cancel a group, return to editing or delete a character / clear text |
+| . / ÷ | . / / | Load the preset prompt / show help |
+| EXE / + / Ans | Enter / + / F2 | Generate 1 / 8 / 32 tokens; hold AC to interrupt |
+| − / × | − / T | Toggle greedy TOP1 / open temperature and seed settings |
+| ↑ / ↓ | Same | Scroll output; in setup change temperature by 0.25 |
+| ← / → in setup | Same | Adjust by 0.05; optional seed 0–999; EXE applies, AC cancels |
+
+On the custom Windows launcher, **F4** toggles plain keyboard entry. Type printable ASCII; Enter predicts and Ctrl+Enter runs eight tokens. Exit typing mode with F4 before using numeric menus. Wait for the last queued character to appear. The desktop synthesizes physical keypresses; the ROM still tokenizes the prompt. A chat reply is separated by `>`. A vertical bar represents a newline. Non-ASCII output bytes display as `?`. The history viewer retains the last 256 generated bytes, separate from the attention cache.
+
+Inputs are limited to 96 printable ASCII characters by default. English tokenization happens when generation starts; editing the prompt discards the previous completion. A short prompt plus its control tokens may take several seconds to process. After EOS, EXE retries the prompt. Generation uses a rolling KV cache until the model's position limit (at most 1,024). It does not promise the original model's full context.
+
+## Emulator and tests
+
+The source tree excludes executables and vendored dependencies. Build with the pinned CasioEmuX checkout, Lua 5.3.6 sources, MinGW-w64 GCC/G++ and optional windres:
+
+```powershell
+python emu/build_runner.py PATH_TO_CasioEmuX --lua-src PATH_TO_LUA/src -j 4
+build\emu\Daughter.exe --model build\targets\stories260k\emulator\model
+python tools/verify_decoder.py build/targets/stories260k/emulator --prompt "Once upon a time" --quality
+```
+
+The test runner checks actual ROM buffers. `--sample` tests stochastic decoding; the default is greedy. Add `--checkpoint PATH` when you supplied an external checkpoint. See [porting guide](docs/porting.md) for formats, quantization, and testing your own model.
+
+## Physical calculator
+
+```powershell
+python build.py --model stories260k --experimental-clock
+```
+
+The combined sparse file is `build/targets/stories260k/hardware/stories260k-ML620Q909.hex`. The option is explicitly opt-in. It uses the same user-tested ML620Q909 clock pattern, FLASHSLF write and LCD waits as the Daughter firmware. The English builds were **not** verified on physical hardware. The emulator checks register writes but cannot confirm oscillator stability, voltage or LCD power behavior. Preserve the original option/test area and check the programmer's erase behavior: omitted HEX addresses can still be erased. Never program the padded emulator binary or the intermediate bank-zero HEX as a whole-chip image.
+
+## Original Daughter workflow
 
 ```powershell
 python emu/skin.py
+python build.py --checkpoint PATH_TO_DAUGHTER
+python build.py --experimental-clock
+python tools/verify.py --experimental-clock --scenarios demo range
 ```
 
-Then export the checkpoint and build the experimental hardware profile:
-
-```powershell
-python build.py --checkpoint PATH_TO_daughter-eim1 --experimental-clock
-```
-
-The combined sparse HEX is written to `experimental/Daughter-ML620Q909-2083-Temp.hex`.
-
-The build includes the user-tested code-option bytes:
-
-```text
-75 02 1E 0C 44 00 32 37 3B 21 10 00 7C 00 00 00
-```
-
-It writes `FLASHSLF = 1` during reset, waits for LCD power stabilization, clears both LCD banks, and then enables the display.
-
-The checkpoint is not bundled because its model license is unspecified. `tools/export.py` verifies the expected EIM1 configuration and checkpoint hashes before generating packed weights.
-
-## Emulator build
-
-Build the headless runner and optional desktop launcher against a separate CasioEmuX checkout:
-
-```powershell
-python emu/build_runner.py PATH_TO_CasioEmuX --lua-src PATH_TO_lua-5.3.6/src -j 4
-```
-
-The generated binaries appear under `emu/build/`. The emulator does not simulate the physical clock-option voltage behavior; the runner only checks that the firmware writes `FLASHSLF` and executes the LCD startup sequence.
-
-## Validation
-
-```powershell
-python tools/verify.py --experimental-clock --runner emu/build/runner.exe --scenarios manual demo edge copy range steps
-python tools/sweep.py --runner emu/build/runner.exe --out build/sweep -j 3
-node tools/compare.mjs PATH_TO_OFFICIAL_SAMPLER.html build/sweep/comparison.json build/sweep/paired.json
-```
-
-The validation suite checks integer logits, temperature-adjusted masses, sampling, hidden states, packed histories, LCD contents, stack bounds, LCD-bank clearing, and the 20.83 MHz startup profile.
-
-## Controls
-
-- `.` loads `~今夜的月`.
-- `×` opens temperature setup.
-- Left/right adjust by `0.05`; up/down adjust by `0.25`.
-- `EXE` applies the setting; `AC` cancels.
-- Entering up to three digits in setup selects a reproducible random seed.
-- `-` toggles TOP1 versus sampled output.
-- `+` generates eight characters.
-
-## Results
-
-The checked-in `results/` files are compact evidence from the reference run. Temperature comparisons are intentionally kept separate from source and generated ROM output.
-
-The official sampler uses temperature `0.85` by default. In 60 matched emulator runs, `0.65–0.85` produced the best balance of repetition and coherence; this is not a model-quality benchmark.
-
-## Licensing and provenance
-
-No license is granted for the EIM1 model or derived model weights by this repository. Review the checkpoint author's terms before redistributing `model.safetensors`, packed banks, or ROMs.
-
-The firmware and scripts in this repository are unpublished project code. Third-party notices and provenance are in `SOURCES.md`; GNU Unifont's applicable license is in `assets/OFL-1.1.txt`.
+No `--model` selects Daughter, which keeps the original ID-based Chinese input and sampler. The previous two ROMs and the hardware HEX were reproduced byte for byte. The checkpoint has no stated model license, so the English demos and source archive exclude Daughter weights. See [NOTICE.md](NOTICE.md).

@@ -1,0 +1,112 @@
+{
+  "microt-100k": {
+    "repo": "llaa33219/MicroT-test1-100K-TinyStories",
+    "revision": "e73608b7b61f1f94a89aee5384797bfa33aaa48a",
+    "path": "",
+    "files": {
+      "epoch_2.safetensors": "5c91153635e4221a1c772588cfecf09cc7628c03f495382b14c7ad3793601315"
+    },
+    "label": "BYTE100",
+    "demo": "Once upon a time",
+    "license": "apache-2.0"
+  },
+  "microt-500k": {
+    "repo": "llaa33219/MicroT-test1-500K-TinyStories",
+    "revision": "c9a4a20a22dab7cb7a00b8ea6dbba6e4c8eb0ca8",
+    "path": "",
+    "files": {
+      "epoch_2.safetensors": "84567f1693f3ff251e53c217222ab53798ba3ac7d5f455e90a7499963c4dfe5e"
+    },
+    "label": "BYTE500",
+    "demo": "Once upon a time",
+    "license": "apache-2.0"
+  },
+  "quasar-3.2-11k": {
+    "repo": "Convergent-ch/Quasar-3.2-11K",
+    "revision": "080a6bb842b3247fcf40a64a4ed3afaa87a7d2df",
+    "path": "",
+    "files": {
+      "config.json": "99a03c92267709f25a6dd50e9372f769c9678c1f41228161ecc6587fc2487b18",
+      "model.safetensors": "e95df75de42d390f6b8716e12487e844fd46a1e279795c96b35880ffbc009c25",
+      "tokenizer.json": "5ebf26260aeec994cea732aa6aa745bdfde7698f918e6fdd481f654981996db0"
+    },
+    "label": "CHAT11",
+    "demo": "Hello!",
+    "license": "apache-2.0"
+  },
+  "quasar-3.2-256k": {
+    "repo": "Convergent-ch/Quasar-3.2-256K",
+    "revision": "add318dd56d3b1e551eb1061f9124231a3857644",
+    "path": "",
+    "files": {
+      "config.json": "a68c754d9263e0d05b35726dd8294a9d7a8eb56e6fa22fa90637b5936b5983cc",
+      "model.safetensors": "a68291124fa6a5dcc2895a42621150d66eef75c9b51c38c1ebd6bd7046c5a25a",
+      "tokenizer.json": "2fc51d95b1f1d663ef0e40377458d7f6b3e5ed9bd4f85c211c9ac380b55c3df8"
+    },
+    "label": "CHAT256",
+    "demo": "Hello!",
+    "license": "apache-2.0"
+  },
+  "quasar-3.2-461k": {
+    "repo": "Convergent-ch/Quasar-3.2-461K",
+    "revision": "cd1977de0cb7682e6dedf6a7d49056731a853603",
+    "path": "",
+    "files": {
+      "config.json": "e25db2469518959c2945c6a09c6abd968f5922ed5ed125f35d96ee0f73a4e4bf",
+      "model.safetensors": "1010be6294dc87516ec6ffda2a96300583001051107436d1acca8748957c58ff",
+      "tokenizer.json": "2fc51d95b1f1d663ef0e40377458d7f6b3e5ed9bd4f85c211c9ac380b55c3df8"
+    },
+    "label": "CHAT461",
+    "demo": "Hello!",
+    "license": "apache-2.0"
+  },
+  "quasar-3.5-100k": {
+    "repo": "Convergent-ch/Quasar-3.5-100K",
+    "revision": "3b8938bc8a3abf5641d3366d8a5397f5121bb39e",
+    "path": "",
+    "files": {
+      "config.json": "055a6c890b43a8b3a4dce7ae8c5e7619d516db137841f404ccc1e72ff76e92b5",
+      "model.safetensors": "1b5bdff5a63c611c8b23ee080f170a6af3b56e560f2e38694d0d86725e2b23e4",
+      "tokenizer.json": "5ebf26260aeec994cea732aa6aa745bdfde7698f918e6fdd481f654981996db0"
+    },
+    "label": "CHAT100",
+    "demo": "Hello!",
+    "license": "apache-2.0"
+  },
+  "quasarbase-11k": {
+    "repo": "Convergent-ch/QuasarBase-11K",
+    "revision": "044ee47afc1e3087bb0d12db6a6da3f5c86467dc",
+    "path": "",
+    "files": {
+      "config.json": "54abd1cb595d6acbac1a99c4f5f0ae180004bdec680041a0d0b5a459dcef368f",
+      "model.safetensors": "e60bcddd1d024fb684427032752d9b2caccccd2647ca642cef7fb2520bd599ab"
+    },
+    "label": "BASE11",
+    "demo": "The little",
+    "license": "apache-2.0"
+  },
+  "quasarbase-256k": {
+    "repo": "Convergent-ch/QuasarBase-256K",
+    "revision": "02ca408f20a0bdc2b310333e3917f084103ff1ed",
+    "path": "",
+    "files": {
+      "config.json": "cd26af6d3aa361a002ae8d19880f3470fd242d5796f302d7b5f7068950845447",
+      "model.safetensors": "80c14ce998c0c9805ce49e27b3c7654df12f08b1d89505759d87d72cd64071b0"
+    },
+    "label": "BASE256",
+    "demo": "The little",
+    "license": "apache-2.0"
+  },
+  "stories260k": {
+    "repo": "karpathy/tinyllamas",
+    "revision": "0bd21da7698eaf29a0d7de3992de8a46ef624add",
+    "path": "stories260K/",
+    "files": {
+      "stories260K.bin": "b0a507e7ad0f626624f17112325e66691f9076d622e1d3274d103d00299f2696",
+      "tok512.bin": "037cb335abb25d1fa9e8ecae30ed2a3a8ace9302862ebcdc05d51a6bbb10c312"
+    },
+    "label": "STORIES",
+    "demo": "Once upon a time",
+    "license": "mit"
+  }
+}

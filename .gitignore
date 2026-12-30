@@ -20,6 +20,21 @@ emu/build/
 # Local checkpoints and downloaded source trees
 checkpoints/
 vendor/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.onnx
+*.hex
+*.rom
+*.bin
+!assets/glyphs.bin
+*.ram
+*.pbm
+*.prn
+*.obj
+*.abs
+.pytest_cache/
 
 # Validation output
 results/validation/

@@ -1,5 +1,12 @@
+#ifdef TINY_DECODER
+#include "decoder.h"
+#else
 #include "daughter.h"
+#endif
 #include "font.h"
+#ifdef TINY_DECODER
+#include "ascii.h"
+#endif
 
 #define KEY_EXE 0x60
 #define KEY_AC 0x42
@@ -176,7 +183,16 @@ static void small(u8 col,u8 row,u8 symbol)
 {
     u8 index;
     const u8 *shape;
+#ifdef TINY_DECODER
+    if(symbol<32 || symbol>126) symbol='?';
+    if(symbol>=96) shape=lowercase[symbol-96];
+    else if(symbol<48) shape=punctuation[symbol-32];
+    else if(symbol>=58 && symbol<=64) shape=operators[symbol-58];
+    else if(symbol>=91) shape=brackets[symbol-91];
+    else shape=tiny[symbol-32];
+#else
     shape=tiny[symbol-32];
+#endif
     for(index=0;index<7;index++) LINE(row+index)[col]=shape[index];
 }
 
@@ -192,6 +208,7 @@ static void number(u8 col,u8 row,u16 value)
     small(col+2,row,(u8)(48+value%10));
 }
 
+#ifndef TINY_DECODER
 static void han(u8 col,u8 row,u16 token)
 {
     u8 index;
@@ -203,6 +220,7 @@ static void han(u8 col,u8 row,u16 token)
     }
 }
 
+#endif
 static void show_temperature(u8 col,u8 row,u8 amount)
 {
     small(col,row,48+amount/100);
@@ -211,6 +229,9 @@ static void show_temperature(u8 col,u8 row,u8 amount)
     small(col+3,row,48+amount%10);
 }
 
+#ifdef TINY_DECODER
+#include "english.h"
+#else
 static void heading(void)
 {
     u8 row,col;
@@ -480,3 +501,4 @@ void main(void)
         events++;
     }
 }
+#endif

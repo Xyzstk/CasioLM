@@ -37,7 +37,7 @@ def main():
         core.extend(source for source in sorted(args.lua_src.resolve().glob('*.c')) if source.stem not in ('lua','luac'))
         link.remove('-llua53')
     assert (src/'Chipset/CPU.cpp').exists()
-    headers=max(source.stat().st_mtime for source in src.rglob('*.hpp'))
+    headers=max(source.stat().st_mtime for folder in (src,HERE) for source in folder.rglob('*.hpp'))
     def compile_one(path):
         obj=out/(path.stem+'.o')
         if args.clean or not obj.exists() or obj.stat().st_mtime < max(headers,path.stat().st_mtime,Path(__file__).stat().st_mtime):

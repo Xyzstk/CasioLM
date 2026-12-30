@@ -177,7 +177,7 @@ int main(int argc,char **argv) {
                 std::cerr<<"stage "<<last<<" ticks "<<ticks<<" pc "<<std::hex<<unsigned(cpu.reg_pc)<<std::dec<<"\n";
                 std::ofstream(out/("stage"+std::to_string(last)+".ram"),std::ios::binary).write(n_ram_buffer,24576);
             }
-            if(ticks > ((key=="60" || key=="30") ? 3000000000ull : boot ? 40000000ull : 4000000ull))
+            if(ticks > ((key=="60" || key=="30" || key=="61") ? 10000000000ull : boot ? 40000000ull : 4000000ull))
                 PANIC("Timeout on key %s PC=%x stage=%u\n",key.c_str(),unsigned(cpu.reg_pc),unsigned(ram[stage]));
         }
         double wall=std::chrono::duration<double>(Clock::now()-start).count();
