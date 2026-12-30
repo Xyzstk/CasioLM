@@ -213,7 +213,7 @@ static void generate(u8 amount)
     running=1;
     render();
     while(processed+1<prompt_count) {
-        consume(prompt_ids[processed]);
+        consume(prompt_ids[processed],1);
         processed++;
         progress();
         if(interrupted) {

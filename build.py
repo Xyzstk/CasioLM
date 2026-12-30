@@ -84,6 +84,8 @@ def assemble(folder,clock,decoder=None):
     bottom,top=(int(val,16) for val in stack.groups())
     assert 0x9000<=bottom<top<0xf000
     assert int.from_bytes(image[:2],"little")==top+1 and int.from_bytes(image[2:4],"little")==0x0100
+    if decoder:
+        symbols["logits"]=symbols["workspace"]
     aligned=("linear_input","residual","logits","prompt_ids") if decoder else ("vec_words","offsets","scratch_words","cache")
     assert all(symbols[name]%2==0 for name in aligned)
     assert len(addresses)==int(re.search(r"Total ROM usage\s+=\s+([0-9A-F]+)",linkmap).group(1),16)
@@ -204,7 +206,8 @@ def main():
         lcd_flags=["/DHARDWARE_LCD_CLOCK"] if args.experimental_clock else []
         if decoder:
             sources=["decoder","codec","app"]
-            modules=["boot",*sources,"flex"]
+            modules=["boot",*sources,"flex","attention"]
+            modules.append("decimal" if decoder["bcd"] else "divide")
             lcd_flags.append("/DTINY_DECODER")
         else:
             sources=["model","app"]
@@ -212,6 +215,13 @@ def main():
         run("ccu8","/TML620909","/ML","/near","/Om","/Orpn","/SS1536",*lcd_flags,*[name+".c" for name in sources])
         for target in modules:
             flags=[f"/DEFCLOCK_PROFILE={int(args.experimental_clock)}"] if target=="boot" else []
+            if target=="attention":
+                flags=[f"/DEFPACKED_KEY={int(decoder['cache_bits']==4)}",f"/DEFPACKED_VALUE={int(decoder['value_bits']==4)}",
+                       f"/DEFHEAD_PAIRS={decoder['shape'].head//2}",
+                       f"/DEFVALUE_DSR={decoder['value_address']>>16}"]
+            if target=="flex":
+                wide=any(op.bits==8 and op.codes.shape[1]>256 for op in decoder["operators"])
+                flags=[f"/DEFWIDE_DOT={int(wide)}"]
             run("rasu8",target+".asm","/ML","/G",*flags)
         run("rlu8",*modules,"/S",",daughter,,LONGU8.lib;")
         run("ohu8","daughter",";")

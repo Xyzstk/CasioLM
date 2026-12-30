@@ -5,18 +5,34 @@ extrn data near:_linear_input
 public _dot8
 public _dot4
 public _dot3
+public _temperature_gap
 
 load_pair macro
     l er6,[er12]
     add er12,#2
 endm
 
-step_mac macro weight,activation
-    mov r4,weight
-    mul er4,activation
-    add er8,er4
+add_byte_product macro product
+    add er8,product
     addc r10,#0
-    addc r11,#0
+    if WIDE_DOT
+        addc r11,#0
+    endif
+endm
+
+pair8 macro weight,second
+    load_pair
+    mov r4,second
+    mul weight,r6
+    add_byte_product weight
+    mul er4,r7
+    add_byte_product er4
+endm
+
+group8 macro
+    l xr0,DSR:[ea+]
+    pair8 er0,r1
+    pair8 er2,r3
 endm
 
 pair4 macro packed
@@ -27,7 +43,10 @@ pair4 macro packed
     add er8,er4
     addc r10,#0
     srl packed,#4
-    step_mac packed,r7
+    mov r4,packed
+    mul er4,r7
+    add er8,er4
+    addc r10,#0
 endm
 
 start_dot macro
@@ -46,16 +65,17 @@ kernels segment code #0
 rseg kernels
 _dot8:
     start_dot
-dot8_loop:
-    l xr0,DSR:[ea+]
-    load_pair
-    step_mac r0,r6
-    step_mac r1,r7
-    load_pair
-    step_mac r2,r6
-    step_mac r3,r7
+    tb r14.0
+    beq dot8_loop
+    group8
     add r14,#-1
+    beq dot8_done
+dot8_loop:
+    group8
+    group8
+    add r14,#-2
     bne dot8_loop
+dot8_done:
     b done_mac
 
 _dot4:
@@ -97,6 +117,36 @@ done_mac:
     mov er0,er8
     mov er2,er10
     pop qr8
+    pop xr4
+    rt
+
+_temperature_gap:
+    push xr4
+    mov r3,#100
+    mov r4,r0
+    mul er4,r3
+    mov r6,r1
+    mul er6,r3
+    add r6,r5
+    addc r7,#0
+    mov r3,r2
+    srl r3,#1
+    add r4,r3
+    addc r6,#0
+    addc r7,#0
+    cmp r7,r2
+    bge zero_mass
+    mov r3,r2
+    div er6,r3
+    mov r0,r4
+    mov r1,r3
+    div er0,r2
+    mov r1,r6
+    pop xr4
+    rt
+zero_mass:
+    mov r0,#0
+    mov r1,#12
     pop xr4
     rt
 end

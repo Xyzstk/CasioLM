@@ -89,17 +89,46 @@ def norm_parameter(values):
     return np.rint(values*(2**fraction)*math.sqrt(len(values))).astype(np.int64),fraction
 
 
-def estimate_ram(shape,length,input_limit,cache_bits):
-    size=shape.kv*2*cache_bits//8+2
+def cache_row_bytes(shape,cache_bits,flash_values=False,value_bits=None):
+    key=shape.kv*cache_bits//8
+    value=shape.kv*(cache_bits if value_bits is None else value_bits)//8
+    return shape.layers*(key+value+1)-(value-2 if flash_values else 0)
+
+
+def estimate_ram(shape,length,input_limit,cache_bits,flash_values=False,value_bits=None):
     expansion=shape.hidden if shape.activation=="gelu" else 2*shape.hidden
-    vectors=(shape.width*5+2*shape.kv+expansion)*2+max(shape.width,shape.hidden)
-    persistent=1512+STACK+shape.vocab*2+(input_limit+34)*2+input_limit*2+256+length*2
-    overhead=360
-    return persistent+vectors+length*shape.layers*size+overhead
+    workspace=max(shape.vocab,shape.width+max(shape.kv,length),expansion)
+    vectors=(shape.width+workspace)*2+max(shape.width,shape.hidden)
+    persistent=1512+STACK+(input_limit+34)*2+input_limit+1+256
+    overhead=128
+    return persistent+vectors+length*cache_row_bytes(shape,cache_bits,flash_values,value_bits)+overhead
 
 
-def config(model,tokenizer,precision="auto",context=None,cache_bits=8,input_limit=96):
+def first_values(operators,norm,resbits,epsilon,cache_bits):
+    from . import integer
+    embed=operators[0]
+    value=operators[3]
+    assert value.name=="0.value"
+    coeff,fraction=norm
+    packed=bytearray()
+    for codes,multiplier in zip(embed.codes,embed.multipliers):
+        state=integer.short(integer.shift_round(codes*multiplier,embed.exponent-resbits))
+        normalized=integer.normalize(state,coeff,epsilon)
+        vector=integer.linear(value,normalized,fraction,11)
+        code,shift=integer.project_vector(vector,cache_bits)
+        packed.append(shift)
+        if cache_bits==4:
+            code=(code[::2]&15)|(code[1::2]<<4)
+        packed.extend(code.astype(np.uint8).tobytes())
+    return bytes(packed)
+
+
+def config(model,tokenizer,precision="auto",context=None,cache_bits=8,input_limit=96,value_cache="auto",value_bits=None):
     shape=model.shape
+    if value_bits is None:
+        value_bits=cache_bits
+    if value_bits not in (4,8):
+        raise ValueError("Expected --value-bits 4/8")
     if precision not in ("auto","q8","q4","q3") or cache_bits not in (4,8):
         raise ValueError("Expected --precision auto/q3/q4/q8 and --cache-bits 4/8")
     if shape.width%4 or shape.hidden%4 or shape.width>192 or shape.hidden>512 or shape.head>64 or shape.layers>16:
@@ -110,14 +139,8 @@ def config(model,tokenizer,precision="auto",context=None,cache_bits=8,input_limi
         raise ValueError("Q3 requires both dimensions divisible by 8")
     if shape.kv%2 or shape.vocab>4096 or len(tokenizer.pieces)!=shape.vocab:
         raise ValueError("Unsupported KV or vocabulary shape")
-    maximum=min(shape.window,256)
-    while maximum and estimate_ram(shape,maximum,input_limit,cache_bits)>SRAM-128:
-        maximum-=1
-    if maximum<4:
-        raise ValueError("Less than four tokens of KV state fit in SRAM; try --cache-bits 4")
-    length=maximum if context is None else context
-    if not 4<=length<=maximum:
-        raise ValueError(f"Requested {length} context tokens; maximum here is {maximum} with {cache_bits}-bit KV")
+    if value_cache not in ("auto","flash","ram"):
+        raise ValueError("Expected --value-cache auto/flash/ram")
     if len(tokenizer.prefix)+len(tokenizer.suffix)>=min(shape.window,1024):
         raise ValueError("The prompt wrapper fills this model's entire session")
     stream=tokenizer.blob()
@@ -177,8 +200,30 @@ def config(model,tokenizer,precision="auto",context=None,cache_bits=8,input_limi
     resbits=min(14,math.floor(math.log2(24000/peak)))
     if resbits<2 or round(shape.epsilon*shape.width*(1<<(2*resbits)))>=2**30:
         raise ValueError("Residuals outside supported range")
+    vector=shape.kv*value_bits//8
+    table_size=shape.vocab*(vector+1)
+    start=cursor if cursor%BANK+table_size<=BANK else (cursor//BANK+1)*BANK
+    fits=start+table_size<=LIMIT and table_size<=BANK
+    if value_cache=="flash" and not fits:
+        raise ValueError("First-layer values do not fit in one free flash bank")
+    use_flash=value_cache=="flash" or (value_cache=="auto" and fits and vector>2)
+    maximum=min(shape.window,256)
+    while maximum and estimate_ram(shape,maximum,input_limit,cache_bits,use_flash,value_bits)>SRAM-128:
+        maximum-=1
+    if maximum<4:
+        raise ValueError("Less than four tokens of KV state fit in SRAM; try --cache-bits 4")
+    length=maximum if context is None else context
+    if not 4<=length<=maximum:
+        raise ValueError(f"Requested {length} context tokens; maximum here is {maximum} with K{cache_bits}/V{value_bits}")
+    if use_flash:
+        epsilon=round(shape.epsilon*shape.width*(1<<(2*resbits)))
+        table=first_values(operators,norm_values[0],resbits,epsilon,value_bits)
+        assert len(table)==table_size
+        store("first_values",start,table)
     return dict(shape=shape,model=model,tokenizer=tokenizer,context=length,cache_bits=cache_bits,resbits=resbits,
                 input_limit=input_limit,precision=mode,image=image,operators=operators,norms=norm_values,
-                regions=regions,ram_estimate=estimate_ram(shape,length,input_limit,cache_bits),
+                regions=regions,ram_estimate=estimate_ram(shape,length,input_limit,cache_bits,use_flash,value_bits),
+                value_bits=value_bits,value_address=start if use_flash else 0,
+                cache_row_bytes=cache_row_bytes(shape,cache_bits,use_flash,value_bits),
                 data_bytes=sum(region["size"] for region in regions.values()),
                 data_sha256=hashlib.sha256(image[BANK:]).hexdigest())

@@ -27,7 +27,7 @@ void lua(Emulator &emu, std::string command) {
 
 int main(int argc,char **argv) {
     if(argc < 4) {
-        std::cerr << "runner MODEL_DIRECTORY SYMBOLS_TXT RESULT_DIRECTORY [hex_key_code ...]\n";
+        std::cerr << "runner MODEL_DIRECTORY (SYMBOLS_TXT | --probe) RESULT_DIRECTORY [hex_key_code ...]\n";
         return 2;
     }
     SDL_setenv("SDL_VIDEODRIVER","dummy",1);
@@ -47,6 +47,25 @@ int main(int argc,char **argv) {
     emu.SetPaused(false);
     auto &mmu=emu.chipset.mmu;
     auto &cpu=emu.chipset.cpu;
+    if(std::string(argv[2])=="--probe") {
+        const auto *ram=reinterpret_cast<unsigned char*>(n_ram_buffer);
+        unsigned stage=0;
+        std::ofstream timeline(out/"probe.csv");
+        timeline<<"stage,ticks\n";
+        for(unsigned ticks=1;ticks<=10000000;++ticks) {
+            emu.chipset.Tick();
+            if(emu.GetPaused()) PANIC("Probe memory error near PC=%x\n",unsigned(cpu.reg_pc));
+            if(ram[0]!=stage) {
+                stage=ram[0];
+                timeline<<stage<<","<<ticks<<std::endl;
+                if(stage==255) {
+                    std::ofstream(out/"probe.ram",std::ios::binary).write(n_ram_buffer,24576);
+                    std::_Exit(0);
+                }
+            }
+        }
+        PANIC("Probe timeout at stage %u PC=%x\n",stage,unsigned(cpu.reg_pc));
+    }
     struct Trace {
         unsigned writes=0;
         unsigned pc=0;
@@ -109,6 +128,8 @@ int main(int argc,char **argv) {
     unsigned low_sp=stacktop;
     std::ofstream log(out/"timing.csv");
     log<<"step,key,ticks,wall_seconds,low_sp,stack_bytes,count,processed,best_id,chosen,stage\n";
+    bool profile_pc=std::getenv("PROFILE_PC")!=nullptr;
+    std::vector<uint64_t> histogram(profile_pc ? 32768 : 0);
     unsigned step=0;
     for(int arg=3;arg<argc;arg++,step++) {
         bool boot=(step==0);
@@ -124,6 +145,7 @@ int main(int argc,char **argv) {
         while(ram[event]==before || !released) {
             watched=0;
             emu.chipset.Tick();
+            if(profile_pc) ++histogram[unsigned(cpu.reg_pc)>>1];
             if(emu.GetPaused()) PANIC("Emulator memory error near PC=%x\n",unsigned(cpu.reg_pc));
             ++ticks;
             if(boot && watched) {
@@ -196,6 +218,14 @@ int main(int argc,char **argv) {
         std::ostringstream label;
         label<<std::setfill('0')<<std::setw(3)<<step;
         auto base=(out/label.str()).string();
+        if(profile_pc) {
+            std::ofstream samples(base+".pc.csv");
+            samples<<"pc,ticks\n";
+            for(unsigned index=0;index<histogram.size();++index) {
+                if(histogram[index]) samples<<std::hex<<index*2<<","<<std::dec<<histogram[index]<<"\n";
+                histogram[index]=0;
+            }
+        }
         std::ofstream(base+".ram",std::ios::binary).write(n_ram_buffer,24576);
         if(!std::getenv("NO_DISPLAY")) {
             std::ofstream bitmap(base+".pbm",std::ios::binary);

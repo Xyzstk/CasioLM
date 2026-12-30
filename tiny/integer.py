@@ -109,7 +109,7 @@ class Machine:
         query=rotate(query,self.trig,self.position)
         key=rotate(key,self.trig,self.position)
         cache=self.history[layer]
-        cache.append((project_vector(key,bits),project_vector(value,bits)))
+        cache.append((project_vector(key,bits),project_vector(value,self.cfg["value_bits"])))
         if len(cache)>self.cfg["context"]:
             cache.pop(0)
         heads=shape.heads

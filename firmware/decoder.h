@@ -28,5 +28,5 @@ void show_piece(u16 token);
 u8 is_stop(u16 token);
 void output_byte(u8 code);
 u16 decode_next(u16 token,u8 resume);
-void consume(u16 token);
+void consume(u16 token,u8 prefill);
 #endif

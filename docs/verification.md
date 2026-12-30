@@ -8,8 +8,10 @@ These measurements are local checks on the ML620Q909 firmware, not performance c
 - In CasioEmuX, a typed greedy prompt, a sampled preset and an emulator-profile first token were checked for each model. At the end of each verified key action the checker compared the prompt IDs, output transcript, random state, position, winning ID, residual vector, full score or sampling-mass vector and framebuffer against the independent host calculations. Each batch of eight is checked at its endpoint, not with eight separately captured logit arrays.
 - The hardware-profile runner uses an instrumented register probe for FLASHSLF and DSPCLK, not an electrical model. It checks stack bounds, the startup delays and the clearing of both nonzero-initialized LCD banks. The English firmware has not been flashed here.
 - Each codec was checked on 524 ASCII strings, including punctuation, repeated spaces and all printable characters. The BPE checks use tokenizers 0.21.4 and SentencePiece 0.2.3. The raw-byte models were compared directly with byte IDs. A separate keypad run on QuasarBase-11K typed all 95 printable characters in sequence.
-- A 4-bit KV run on Stories260K rolled an 8-token cache through 21 positions. Quasar 3.2-256K rolled a 10-token window through 24 positions with a contraction and repeated spaces. Q3 and Q4 weights were also exercised independently. The 698,592-parameter untrained fixture ran in Q3 with 4-bit KV, a 58-token cache, 304,713 bytes of flash payload and 23,838 bytes of SRAM. Its first generation matched the integer oracle.
+- Both binary and BCD hardware-profile builds were tested on all nine typed prompts. The verifier checks every live cache key, value, packed shift and first-layer flash offset at each captured generation endpoint, in addition to the checks above. See [performance and cache results](optimization.md).
+- A 4-bit KV run and an 8-bit K / 4-bit V run on Stories260K each rolled an 8-token cache through 21 positions. Quasar 3.2-256K rolled a 10-token window through 24 positions with a contraction and repeated spaces. Q3 and Q4 weights were also exercised independently. The 698,592-parameter untrained fixture ran in Q3 with 4-bit KV and BCD enabled, a 69-token cache, 312,863 bytes of flash payload and 24,205 bytes of SRAM. Its first generation matched the integer oracle.
 - Both original Daughter ROMs and the hardware HEX were unchanged byte for byte. The original demo and range tests passed.
+- Additional synthetic fixtures exercised one-layer graphs, a single four-element dot group, a 512-wide Q8 feed-forward input requiring a 32-bit accumulator, 64-wide attention heads, odd numbers of four-weight groups, mixed cache precisions and forced flash/RAM selection. The largest observed stack use in these fixtures was 516 bytes of the 1,536 reserved.
 
 ## Quantization fidelity
 
@@ -19,13 +21,13 @@ The table compares floating-point predictions of the imported graph with the cor
 |---|---:|---:|---:|
 | stories260k | 87 | 96.6% | 0.055 |
 | microt-100k | 163 | 93.9% | 0.046 |
-| microt-500k | 153 | 88.9% | 0.126 |
+| microt-500k | 159 | 88.7% | 0.126 |
 | quasar-3.2-11k | 162 | 85.2% | 0.108 |
 | quasar-3.2-256k | 109 | 92.7% | 0.050 |
-| quasar-3.2-461k | 107 | 43.9% | 0.394 |
+| quasar-3.2-461k | 109 | 45.0% | 0.390 |
 | quasar-3.5-100k | 162 | 86.4% | 0.145 |
 | quasarbase-11k | 163 | 91.4% | 0.082 |
-| quasarbase-256k | 158 | 92.4% | 0.088 |
+| quasarbase-256k | 163 | 92.6% | 0.088 |
 
 The 461K chat checkpoint is a fit demonstration, not a recommended default. The smaller 256K chat model preserved the reference much better and retained a longer window. Very small models can repeat or invent facts even when quantization is accurate.
 

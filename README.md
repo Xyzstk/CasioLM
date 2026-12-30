@@ -27,17 +27,23 @@ These are linked **hardware profile** measurements from the supplied presets, no
 
 | Preset | Parameters | Weights | Flash B | SRAM B | Window | Intended use |
 |---|---:|---|---:|---:|---:|---|
-| **stories260k** | 260,032 | Q8 | 294,357 | 23,834 | 53 | Best first story demo; 512 subwords |
-| **quasar-3.5-100k** | 102,984 | Q8 | 128,646 | 23,778 | 104 | Small short-chat experiment |
-| **quasar-3.2-256k** | 254,400 | Q8 | 315,263 | 23,722 | 37 | Short replies; 2,048 BPE tokens |
-| microt-100k | 97,872 | Q8 | 122,844 | 23,754 | 62 | Straightforward byte-wise story completion |
-| microt-500k | 498,528 | Mixed | 296,752 | 23,766 | 22 | Larger GELU decoder; shorter history |
-| quasar-3.2-11k | 11,088 | Q8 | 31,396 | 22,666 | 256 | Fast keypad / chat-template tests |
-| quasar-3.2-461k | 460,608 | Q4 | 302,592 | 23,654 | 18 | Stress test; substantial numerical drift |
-| quasarbase-11k | 10,896 | Q8 | 29,698 | 22,586 | 256 | Minimal byte decoder, useful for porting |
-| quasarbase-256k | 252,864 | Q8 | 284,976 | 23,406 | 27 | Byte-level base model, not instruction-tuned |
+| **stories260k** | 260,032 | Q8 | 312,259 | 24,224 | 65 | Best first story demo; 512 subwords |
+| **quasar-3.5-100k** | 102,984 | Q8 | 138,960 | 24,309 | 136 | Small short-chat experiment |
+| **quasar-3.2-256k** | 254,400 | Q8 | 315,977 | 24,331 | 42 | Short replies; 2,048 BPE tokens |
+| microt-100k | 97,872 | Q8 | 136,416 | 24,378 | 81 | Straightforward byte-wise story completion |
+| microt-500k | 498,528 | Mixed | 322,614 | 24,173 | 28 | Larger GELU decoder; shorter history |
+| quasar-3.2-11k | 11,088 | Q8 | 37,828 | 17,749 | 256 | Fast keypad / chat-template tests |
+| quasar-3.2-461k | 460,608 | Q4 | 303,306 | 23,629 | 20 | Stress test; substantial numerical drift |
+| quasarbase-11k | 10,896 | Q8 | 35,110 | 17,661 | 256 | Minimal byte decoder, useful for porting |
+| quasarbase-256k | 252,864 | Q8 | 302,906 | 23,892 | 33 | Byte-level base model, not instruction-tuned |
 
 All nine were built and run in CasioEmuX. For **quasar-3.2-256k**, a keypad-entered `How are you?` with greedy decoding returned `I'm doing well, thanks for asking! How about you?`. These are small generative experiments, not reliable question-answering systems. See [test results](docs/verification.md) for the full measurements and limitations.
+
+## Longer context and faster inference
+
+Default builds retain 8-bit keys and values. On Stories260K, use `--value-bits 4` for an 83-token compromise. Using `--cache-bits 4` fits 128 tokens but seriously degrades predictions on this model. Neither option changes the precision of the weights.
+
+The default decoder uses binary division. `--bcd` enables an experimental ML620Q909 coprocessor path for RMSNorm and attention division only. It is not needed for the speed and SRAM improvements. See [measurements and reproduction](docs/optimization.md) for the tradeoffs.
 
 ## English controls
 

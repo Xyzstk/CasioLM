@@ -47,14 +47,58 @@ def key_sequence(text):
 def configuration(profile,folder):
     layout=json.loads((profile/"build/layout.json").read_bytes())
     params=layout["profile"]
+    if not {"bcd","value_bits","value_cache","cache_row_bytes"}<=params.keys():
+        raise ValueError("This ROM predates the packed KV layout. Rebuild this target first.")
     cfg=compiler.prepare(params["name"],folder,precision="auto" if params["precision"]=="mixed" else params["precision"],
                          context=params["context"],cache_bits=params["cache_bits"],input_limit=params["input_limit"],
-                         mode="chat" if params["chat"] else "complete")
+                         mode="chat" if params["chat"] else "complete",bcd=params["bcd"],
+                         value_cache=params["value_cache"],value_bits=params["value_bits"])
     raw=(profile/"model/rom.bin").read_bytes()
     if (layout["sha256"]!=hashlib.sha256(raw).hexdigest() or params!=compiler.describe(cfg) or
             raw[65536:]!=cfg["image"][65536:]):
         raise ValueError("ROM, profile or checkpoint mismatch. Rebuild this target.")
     return layout,cfg
+
+
+def verify_cache(machine,tokens,read):
+    cfg=machine.cfg
+    capacity=cfg["context"]
+    live=min(machine.position,capacity)
+    oldest=(machine.position-live)%capacity
+    assert read("live")[0]==live and read("oldest")[0]==oldest
+    assert len(tokens)==machine.position
+    key_bytes=machine.shape.kv*cfg["cache_bits"]//8
+    value_bytes=machine.shape.kv*cfg["value_bits"]//8
+    table=cfg["value_address"]
+    stride=1+key_bytes+value_bytes
+    order=(oldest+np.arange(live))%capacity
+    if table:
+        rows=read("first_rows",capacity)[order].astype(np.int64)+(table&~65535)
+        offsets=table+np.array(tokens[-live:])*(value_bytes+1)
+        np.testing.assert_array_equal(rows,offsets)
+        lookup=np.frombuffer(cfg["image"],"u1",offset=table,count=machine.shape.vocab*(1+value_bytes))
+        values=lookup.reshape(-1,1+value_bytes)[tokens[-live:]]
+    def packed(codes,bits):
+        codes=np.asarray(codes,dtype=np.int64)
+        if bits==4:
+            codes=(codes[:,::2]&15)|(codes[:,1::2]<<4)
+        return codes.astype(np.uint8)
+    for layer,cache in enumerate(machine.history):
+        keys,vals=zip(*cache)
+        key,ks=zip(*keys)
+        val,vs=zip(*vals)
+        if not layer and table:
+            data=read("first_keys",capacity*(key_bytes+1),"u1").reshape(capacity,-1)[order]
+            np.testing.assert_array_equal(values[:,0],vs)
+            stored=values[:,1:]
+        else:
+            layers=machine.shape.layers-int(bool(table))
+            state=read("history",layers*capacity*stride,"u1").reshape(layers,capacity,stride)
+            data=state[layer-int(bool(table)),order]
+            stored=data[:,key_bytes+1:]
+        np.testing.assert_array_equal(data[:,0],np.array(ks)|(np.array(vs)<<4))
+        np.testing.assert_array_equal(data[:,1:key_bytes+1],packed(key,cfg["cache_bits"]))
+        np.testing.assert_array_equal(stored,packed(val,cfg["value_bits"]))
 
 
 def run(profile,runner,folder,output,prompt=None,greedy=True,batches=1,extra=None):
@@ -92,6 +136,7 @@ def run(profile,runner,folder,output,prompt=None,greedy=True,batches=1,extra=Non
     assert min(int(row["low_sp"]) for row in rows)>=layout["stack"][0]
     for token in ids[:-1]:
         machine.push(token,False)
+    consumed=ids[:-1]
     pending=ids[-1]
     rng=1
     generated=[]
@@ -113,6 +158,7 @@ def run(profile,runner,folder,output,prompt=None,greedy=True,batches=1,extra=Non
                 stopped=True
                 break
             logits=machine.push(pending)
+            consumed.append(pending)
             stored=logits.copy()
             stored[tokenizer.ignored]=-32768
             best=int(stored.argmax())
@@ -125,6 +171,7 @@ def run(profile,runner,folder,output,prompt=None,greedy=True,batches=1,extra=Non
                 break
             generated.append(pending)
         assert value("position")==machine.position
+        verify_cache(machine,consumed,read)
         assert value("generated_count")==len(generated)
         assert value("seed","<u4")==rng
         if generated:
